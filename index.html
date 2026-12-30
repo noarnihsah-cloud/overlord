@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OVERLORD — админ-панели для игр</title>
+<meta name="description" content="OVERLORD: админ-панели для R.E.P.O., Buckshot Roulette, Backrooms, MilitAnt и других игр. Бессмертие, полёт, подсветка, спавн. Скачай, поставь по инструкции и играй.">
+<meta name="theme-color" content="#0b0709">
+<style>
+  @font-face{font-family:'Onest';src:url(fonts/onest-cyrillic.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+  @font-face{font-family:'Onest';src:url(fonts/onest-latin.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+  @font-face{font-family:'Unbounded';src:url(fonts/unbounded-cyrillic.woff2) format('woff2');font-weight:200 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+  @font-face{font-family:'Unbounded';src:url(fonts/unbounded-latin.woff2) format('woff2');font-weight:200 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+  :root{--bg:#0b0709;--bg2:#120c0f;--card:#191216;--line:#33262c;--txt:#f6f0f1;--dim:#b3a5aa;--red:#ff4452;--red2:#d7222f;--gold:#ffc94a;--green:#4ade80;--ink:#14060a;
+    --disp:'Unbounded','Onest',system-ui,sans-serif;--body:'Onest',system-ui,sans-serif}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{font-family:var(--body);background:var(--bg);color:var(--txt);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:var(--disp);line-height:1.15;font-weight:600;letter-spacing:-.02em}
+  h2.big{font-size:clamp(28px,4.4vw,46px);max-width:18ch;text-wrap:balance}
+  .lead{color:var(--dim);margin-top:16px;max-width:60ch}
+  .sec{padding:112px 0 0}
+  :focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:6px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;font-weight:600;font-size:16.5px;border:1px solid transparent;cursor:pointer;transition:background .15s,border-color .15s}
+  .btn-red{background:var(--red);color:var(--ink)}
+  .btn-red:hover{background:#ff6b76}
+  .btn-ghost{border-color:var(--line);background:rgba(25,18,22,.6)}
+  .btn-ghost:hover{border-color:#5b454d}
+  @media(max-width:640px){.sec{padding-top:84px}body{font-size:16px}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<style>
+  nav{position:sticky;top:0;z-index:50;background:rgba(11,7,9,.78);backdrop-filter:blur(14px)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
+  .logo{font-family:var(--disp);font-weight:700;font-size:20px;letter-spacing:-.02em;cursor:pointer;user-select:none}
+  .logo b{color:var(--red);font-weight:700}
+  .navlinks{display:flex;gap:30px;font-size:16px;font-weight:500;color:var(--dim)}
+  .navlinks a{padding:10px 0}
+  .navlinks a:hover{color:var(--txt)}
+  .navbtn{min-height:42px;padding:0 22px;font-size:15.5px}
+  @media(max-width:860px){.navlinks a:not(.keep){display:none}.navlinks{margin-left:auto}}
+</style>
+<nav><div class="wrap">
+  <div class="logo" id="logo">OVER<b>LORD</b></div>
+  <div class="navlinks">
+    <a class="keep" href="#mymods">Моды</a>
+    <a href="#install">Установка</a>
+    <a href="#features">Функции</a>
+    <a href="#changelog">Обновления</a>
+    <a href="#order">На заказ</a>
+  </div>
+  <a class="btn btn-ghost navbtn" id="tgBtn" href="#" target="_blank" rel="noopener">Telegram</a>
+</div></nav>
+
+<!-- ============ HERO ============ -->
+<style>
+  .hero{position:relative;overflow:hidden;padding:84px 0 40px;margin-top:-72px;padding-top:156px;text-align:center}
+  #waves{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .hero .wrap{position:relative}
+  .hero h1{font-size:clamp(36px,6.6vw,78px);max-width:13ch;margin:0 auto;text-wrap:balance}
+  .hero p.sub{text-wrap:balance;max-width:52ch;margin:26px auto 0;color:var(--dim);font-size:clamp(17px,1.7vw,20px)}
+  .hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+  .live{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;margin-top:12px;color:var(--dim);font-size:15.5px;font-variant-numeric:tabular-nums}
+  .live[hidden]{display:none}
+  .live .dot{width:9px;height:9px;border-radius:50%;background:#4fe08a}
+  #liveOn{color:var(--txt);font-weight:600;margin-right:14px}
+  .hero-note{margin-top:20px;color:var(--dim);font-size:15.5px}
+
+  .games{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:84px}
+  .games button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:rgba(18,12,15,.7);cursor:pointer;font-weight:500;font-size:15.5px;color:var(--dim)}
+  .games button:hover{color:var(--txt)}
+  .games button[aria-pressed=true]{background:var(--a);border-color:var(--a);color:var(--ink);font-weight:600}
+
+  .persp{perspective:1800px;margin-top:22px}
+  .stage{--a:#ff4452;position:relative;text-align:left;height:620px;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#0d0a0c;transform:rotateX(var(--tilt,0deg));transform-origin:50% 100%;box-shadow:0 60px 120px -40px rgba(0,0,0,.9)}
+  .stage svg.room{position:absolute;inset:0;width:100%;height:100%}
+  .room .ln{stroke:var(--a);stroke-opacity:.26;fill:none;stroke-width:1.5}
+  .room .fl{fill:var(--a);fill-opacity:.05}
+  .room .who{fill:#050304}
+  .room .mark{opacity:0;transition:opacity .2s}
+  .stage.esp .room .mark{opacity:1}
+  .room .br{fill:none;stroke-width:3}
+  .room text{font:600 17px var(--body)}
+  .room .exit{opacity:0;transition:opacity .2s}
+  .stage.exit-on .room .exit{opacity:1}
+  .hudlist{position:absolute;right:26px;bottom:24px;text-align:right;font-weight:600;font-size:15px;line-height:1.55;color:var(--a);list-style:none}
+  .say{position:absolute;right:26px;top:24px;background:#17131a;border:1px solid var(--line);border-radius:12px;padding:10px 18px;font-weight:500;font-size:15.5px;opacity:0;transition:opacity .2s}
+  .say.on{opacity:1}
+
+  .pnl{position:absolute;left:32px;top:32px;width:620px;height:556px;display:grid;grid-template-columns:168px 1fr;border-radius:18px;overflow:hidden;background:#17151c;border:1px solid color-mix(in srgb,var(--a) 55%,transparent)}
+  .pside{background:#0e0c12;padding:22px 12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+  .pname{border-left:4px solid var(--a);margin:0 8px 18px;padding-left:12px;font-weight:700;font-size:18px;line-height:1.2}
+  .pname small{display:block;font-weight:400;font-size:13.5px;color:var(--dim);margin-top:3px}
+  .pside button{min-height:42px;text-align:left;padding:0 16px;border:0;border-radius:10px;background:none;cursor:pointer;font-weight:600;font-size:15.5px;color:var(--dim);white-space:nowrap}
+  .pside button:hover{color:var(--txt)}
+  .pside button[aria-selected=true]{background:var(--a);color:var(--ink)}
+  .pmain{padding:22px 20px;min-width:0;display:flex;flex-direction:column;gap:6px}
+  .pmain h3{font-family:var(--body);font-weight:700;font-size:23px;letter-spacing:0;margin:0 4px 10px}
+  .prow{display:flex;align-items:center;gap:14px;min-height:48px;width:100%;padding:0 16px;border:0;border-radius:11px;background:#211e28;text-align:left;font-size:16px;cursor:pointer}
+  .prow:hover{background:#2d2937}
+  .prow span:first-child{flex:1;min-width:0}
+  .prow kbd{font:600 14px var(--body);color:var(--dim)}
+  .prow.main span:first-child{color:var(--a);font-weight:600}
+  .tg{flex:none;width:44px;height:24px;border-radius:12px;background:#4a4555;position:relative;transition:background .18s}
+  .tg::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .18s}
+  .prow[aria-checked=true] .tg{background:var(--a)}
+  .prow[aria-checked=true] .tg::after{transform:translateX(20px)}
+  .prow input{flex:none;width:130px;accent-color:var(--a);cursor:pointer}
+  .prow output{flex:none;width:36px;text-align:right;font-weight:700;color:var(--a)}
+  .trynote{color:var(--dim);font-size:15.5px;margin-top:20px}
+  @media(max-width:980px){.stage{height:640px}.pnl{left:20px;right:20px;width:auto;top:20px}}
+  @media(max-width:640px){
+    .hero{padding-top:128px}
+    .games{margin-top:56px;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin-inline:-24px;padding:2px 24px;scrollbar-width:none}
+    .games button{flex:none}
+    .stage{height:auto;padding:12px 12px 210px;transform:none}
+    .pnl{position:relative;left:0;top:0;right:0;height:auto;display:block}
+    .pside{flex-direction:row;overflow-x:auto;padding:12px;scrollbar-width:none}
+    .pname{display:none}
+    .pside button{flex:none}
+    .pmain{padding:16px 12px;min-height:400px}
+    .prow{padding:0 12px;font-size:15.5px}
+    .prow input{width:88px}
+    .stage svg.room{top:auto;height:300px}
+    .hudlist{right:18px;bottom:14px;font-size:14px}
+    .say{top:auto;bottom:16px;right:auto;left:16px;font-size:14px}
+  }
+</style>
+<header class="hero" id="top"><canvas id="waves" aria-hidden="true"></canvas><div class="wrap">
+  <h1>Играй по своим правилам</h1>
+  <p class="sub">Админ-панели для R.E.P.O., Backrooms и других игр. Бессмертие, полёт, подсветка монстров и выхода, и всё это в одном меню прямо в игре.</p>
+  <div class="hero-btns">
+    <a class="btn btn-red" id="dlBtn" href="#">Скачать установщик</a>
+    <a class="btn btn-ghost" href="#mymods">Все моды</a>
+  </div>
+  <p class="hero-note">Одна программа ставит моды на все 10 игр. Для Windows, бесплатно.<span id="heroVer" hidden></span></p>
+  <p class="live" id="live" hidden><span class="dot"></span><span id="liveOn"></span><span id="liveAll"></span></p>
+
+  <div class="games" id="games" role="group" aria-label="Выбери игру"></div>
+  <div class="persp"><div class="stage" id="stage">
+    <svg class="room" viewBox="0 0 1070 620" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+      <path class="fl" d="M430 620 780 360h130l240 260z"/>
+      <path class="ln" d="M380 0 780 230h130L1150 20M380 640 780 360M910 360l240 280M780 230v130M910 230v130M780 230h130M780 360h130M640 150v300M560 104v400M1000 150v300M1070 90v440M640 450h430M560 504h590"/>
+      <g class="who"><path transform="translate(50)" d="M716 296c-12 0-17 10-15 21l4 14-15 10-7 60 10 2-3 72h20l6-52 6 52h20l-3-72 10-2-7-60-15-10 4-14c2-11-3-21-15-21z"/><path d="M968 262c-14 0-20 12-17 25l5 16-20 12-10 78 13 3-3 92h25l7-66 7 66h25l-3-92 13-3-10-78-20-12 5-16c3-13-3-25-17-25z"/></g>
+      <g class="mark"><path class="br" stroke="#ff6b70" d="M722 306v-20h20M790 286h20v20M810 460v20h-20M742 480h-20v-20M912 274v-22h22M1002 252h22v22M1024 476v22h-22M934 498h-22v-22"/>
+        <text id="mA" x="766" y="274" text-anchor="middle" fill="#ff8a8e"></text><text id="mB" x="968" y="240" text-anchor="middle" fill="#ff8a8e"></text></g>
+      <g class="exit"><rect x="782" y="196" width="126" height="32" rx="9" fill="#4ade80"/><text x="845" y="218" text-anchor="middle" fill="#0b0709">Выход 24 м</text></g>
+    </svg>
+    <div class="pnl">
+      <div class="pside" id="pTabs" role="tablist" aria-label="Вкладки панели"></div>
+      <div class="pmain" id="pMain" role="tabpanel"></div>
+    </div>
+    <ul class="hudlist" id="pHud"></ul>
+    <div class="say" id="pSay" role="status"></div>
+  </div></div>
+  <p class="trynote">Это живое демо, все кнопки нажимаются.</p>
+</div></header>
+
+<!-- ============ MY MODS ============ -->
+<style>
+  .mods-list{margin-top:44px;border-top:1px solid var(--line)}
+  .mod{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) 250px;gap:12px 40px;align-items:center;padding:30px 0;border-bottom:1px solid var(--line)}
+  .mod h3{font-size:21px;overflow-wrap:anywhere}
+  .mod .st{display:inline-block;margin-top:9px;font-size:15px;font-weight:500}
+  .st.ready{color:var(--green)} .st.wip{color:var(--gold)} .st.soon{color:var(--dim)}
+  .mod p{color:var(--dim)}
+  .mod .acts{display:flex;gap:20px;align-items:center;justify-content:flex-end}
+  .mod .dl{min-height:46px;padding:0 24px;font-size:16px}
+  .mod .how{padding:10px 0;font-weight:500;color:var(--dim);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:5px}
+  .mod .how:hover{color:var(--txt);text-decoration-color:var(--red)}
+  .mstat{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;color:var(--dim);font-size:15px;font-variant-numeric:tabular-nums}
+  .mstat b{color:var(--txt);font-weight:600}
+  .mstat .rate{background:none;border:0;padding:8px 0;font:inherit;color:var(--gold);cursor:pointer;text-decoration:underline;text-underline-offset:5px}
+  .mstat .pick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%}
+  .mstat .pick[hidden]{display:none}
+  .mstat .pick button{min-width:42px;height:42px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--txt);font:inherit;font-weight:600;cursor:pointer}
+  .mstat .pick button:hover,.mstat .pick button:focus-visible{background:var(--gold);border-color:var(--gold);color:#1a1206}
+  .mstat .pick small{width:100%;font-size:14px}
+  .mod .soonhint{color:var(--dim)}
+  @media(max-width:860px){.mod{grid-template-columns:1fr;padding:26px 0}.mod .acts{justify-content:flex-start;margin-top:8px}}
+</style>
+<section class="sec" id="mymods"><div class="wrap">
+  <h2 class="big">Выбери свою игру</h2>
+  <p class="lead">Нажми «Скачать», и сайт сразу откроет инструкцию именно для этой игры.</p>
+  <div class="mods-list" id="modsGrid"><!-- filled by JS --></div>
+</div></section>
+
+<!-- ============ INSTALL ============ -->
+<style>
+  .steps2{list-style:none;counter-reset:s}
+  .steps2 li{counter-increment:s;position:relative;padding:14px 0 14px 54px}
+  .steps2 li::before{content:counter(s);position:absolute;left:0;top:12px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--red);color:var(--red);font-weight:700;border-radius:50%;font-size:16px}
+  .k{display:inline-block;background:#241a1f;border-radius:7px;padding:1px 9px;font-weight:600;font-size:.93em}
+  .warnbox{margin-top:28px;border-left:3px solid var(--gold);padding:4px 0 4px 20px;color:#eadcc0;max-width:68ch}
+  .inst{display:grid;grid-template-columns:1fr 1fr;gap:28px 72px;margin-top:40px}
+  .inst details{border-top:1px solid var(--line);border-bottom:1px solid var(--line);align-self:start}
+  .inst summary{cursor:pointer;padding:18px 0;font-weight:600}
+  .inst details .steps2{padding-bottom:14px}
+  #guideBox li,#guideBox p,#guideBox .warnbox,#guideBox code{overflow-wrap:anywhere;min-width:0}
+  .g-man{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:34px}
+  .g-man summary{cursor:pointer;padding:18px 0;font-weight:600}
+  .g-man a{color:var(--red);text-decoration:underline;text-underline-offset:4px}
+  .demo{margin:0 0 26px}
+  .demo video{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:18px;background:#000}
+  .demo figcaption{color:var(--dim);font-size:15px;margin-top:10px}
+  @media(max-width:860px){.inst{grid-template-columns:1fr}.inst>*{min-width:0}}
+</style>
+<section class="sec" id="install"><div class="wrap">
+  <h2 class="big">Установка за минуту</h2>
+  <div class="inst">
+    <ol class="steps2">
+      <li>Скачай установщик и закрой игру.<br><a class="btn btn-red" id="dl2" style="margin-top:12px" href="downloads/OVERLORD.exe" download data-guide="установщик-для-всех-игр">Скачать установщик</a></li>
+      <li>Открой скачанный файл <span class="k">OVERLORD.exe</span>.</li>
+      <li>Нажми «Да», выбери игру и куда поставить мод. Папку игры программа найдёт сама. Удалить мод можно там же.</li>
+      <li>Запусти игру и открой панель. Клавиша указана в инструкции: <span class="k">F9</span>, <span class="k">Insert</span> или <span class="k">F1</span>.</li>
+      <li>Мод не запустился? Открой установщик ещё раз и нажми «Не работает?», потом «Починить».</li>
+    </ol>
+    <div>
+      <figure class="demo">
+        <video id="demoV" src="img/installer.mp4" poster="img/installer.jpg" width="1040" height="836" muted loop playsinline controls preload="none" aria-label="Запись установщика: пиксельное окно с кнопками, рядом на лавочке сидит чёрный рогатый монстр"></video>
+        <figcaption>Так выглядит установщик. Монстр на лавочке исчезает, когда закроешь программу.</figcaption>
+      </figure>
+      <details>
+        <summary>R.E.P.O. через r2modman или Thunderstore</summary>
+        <ol class="steps2">
+          <li><a href="downloads/OVERLORD_r2modman_Thunderstore_1.63.0.zip" download style="color:var(--red);text-decoration:underline">Скачай версию для менеджеров модов</a>. Распаковывать её не нужно.</li>
+          <li>Открой r2modman или Thunderstore Mod Manager и выбери R.E.P.O.</li>
+          <li>Во вкладке Online поставь BepInExPack.</li>
+          <li>Нажми Settings, затем Import local mod, и выбери скачанный zip.</li>
+          <li>Нажми Start modded, а в игре <span class="k">F9</span>.</li>
+        </ol>
+      </details>
+      <p class="warnbox"><b>Игра по сети.</b> Функции для себя работают всегда. Чтобы в R.E.P.O. действовать на других игроков, такая же версия мода нужна хозяину лобби. В обеих Backrooms полная сила у хоста.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ FEATURES ============ -->
+<style>
+  .fgrid{columns:3;column-gap:56px;margin-top:44px}
+  .fg{break-inside:avoid;padding-bottom:36px}
+  .fg h3{font-family:var(--body);font-weight:700;font-size:19px;letter-spacing:0;color:var(--red);margin-bottom:8px}
+  .fg ul{list-style:none;color:var(--dim)}
+  .fg li{padding:4px 0}
+  @media(max-width:900px){.fgrid{columns:2}}
+  @media(max-width:560px){.fgrid{columns:1}}
+</style>
+<section class="sec" id="features"><div class="wrap">
+  <h2 class="big">Что умеет панель для R.E.P.O.</h2>
+  <p class="lead">Больше 80 функций. Вот главные.</p>
+  <div class="fgrid">
+    <div class="fg"><h3>Подсветка и картинка</h3><ul><li>Игроки, монстры, ценности и предметы сквозь стены</li><li>Рамка, полоска жизни и свечение, ещё четыре стиля</li><li>Боевой или холостой патрон в револьвере</li><li>Рентген, прицел и aimbot</li><li>3D-карта, миникарта, навигатор</li><li>HD-картинка без тумана, 10 фильтров</li></ul></div>
+    <div class="fg"><h3>Передвижение</h3><ul><li>Полёт и ноуклип</li><li>Бесконечный прыжок и выносливость</li><li>Супер-сила захвата без хоста</li><li>Крюк-кошка, телепорт по клику</li><li>Защита от падения</li></ul></div>
+    <div class="fg"><h3>Сила</h3><ul><li>Бессмертие себе и всем</li><li>Бесконечные деньги, патроны и заряд</li><li>Без Game Over</li><li>Монстры с одного удара</li><li>Заморозка времени</li></ul></div>
+    <div class="fg"><h3>Игроки</h3><ul><li>Лечить, воскресить, убить, выгнать</li><li>Заморозить, взять в инвентарь или на спину</li><li>Телепорт и улучшения всем</li><li>Размер от 0.1 до 100</li><li>Роли: создатель, со-хост, админ</li></ul></div>
+    <div class="fg"><h3>Монстры</h3><ul><li>Вызвать любого</li><li>Заморозить всех или запретить появляться</li><li>Вселиться в монстра</li><li>Убивать взглядом</li></ul></div>
+    <div class="fg"><h3>Мир</h3><ul><li>Редактор карты с перетаскиванием</li><li>Выбор любой карты</li><li>Спавн предметов и дверей</li><li>Выключить весь свет</li><li>Авто-фарм до квоты, магнит лута</li></ul></div>
+    <div class="fg"><h3>Способности</h3><ul><li>Рывок, щит, невидимость</li></ul></div>
+    <div class="fg"><h3>Мини-игры</h3><ul><li>Пол это лава, король горы, гонка</li><li>Дискотека, диктор, метки</li><li>Праздничные скины и 12 фонов меню</li></ul></div>
+    <div class="fg"><h3>Защита</h3><ul><li>Анти-бан и возврат в лобби</li><li>Защита создателя</li><li>Отключение всех горячих клавиш</li></ul></div>
+  </div>
+</div></section>
+
+<!-- ============ CHANGELOG ============ -->
+<style>
+  #logList{margin-top:40px;max-width:840px}
+  #logList .v{display:grid;grid-template-columns:130px 1fr;gap:4px 28px;padding:20px 0;border-top:1px solid var(--line)}
+  #logList .num{font-weight:700;color:var(--red);font-variant-numeric:tabular-nums}
+  #logList h3{font-family:var(--body);font-weight:700;font-size:18px;letter-spacing:0}
+  #logList p{color:var(--dim);grid-column:2}
+  #logList:not(.all) .v:nth-child(n+5){display:none}
+  #logMore{margin-top:14px}
+  @media(max-width:560px){#logList .v{grid-template-columns:1fr}#logList p{grid-column:1}}
+</style>
+<section class="sec" id="changelog"><div class="wrap">
+  <h2 class="big">Обновления OVERLORD</h2>
+  <div id="logList"><!-- filled by JS --></div>
+  <button class="btn btn-ghost" id="logMore">Показать все версии</button>
+</div></section>
+
+<!-- ============ OLD ============ -->
+<style>
+  #oldList{list-style:none;margin:32px 0 0;padding:0;max-width:840px}
+  #oldList li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:16px 0;border-top:1px solid var(--line)}
+</style>
+<section class="sec" id="old"><div class="wrap">
+  <h2 class="big">Старые версии</h2>
+  <p class="lead">Самые первые сохранившиеся версии. Ставятся вручную: распакуй архив и скопируй всё в папку игры. Внутри есть инструкция.</p>
+  <ul id="oldList">
+    <li><span><b>R.E.P.O.</b> 1.3.2</span><a class="btn btn-ghost" href="downloads/OVERLORD_REPO_1.3.2.zip" download aria-label="Скачать R.E.P.O. 1.3.2">Скачать, 0,8 МБ</a></li>
+    <li><span><b>Escape the Backrooms</b> 1.1</span><a class="btn btn-ghost" href="downloads/EscapeTheBackrooms_Panel_1.1.zip" download aria-label="Скачать Escape the Backrooms 1.1">Скачать, 8,7 МБ</a></li>
+    <li><span><b>Backrooms: Escape Together</b> 1.0</span><a class="btn btn-ghost" href="downloads/BackroomsEscapeTogether_Panel_1.0.zip" download aria-label="Скачать Backrooms: Escape Together 1.0">Скачать, 8,9 МБ</a></li>
+    <li><span><b>MilitAnt</b> 1.0</span><a class="btn btn-ghost" href="downloads/MilitAnt_AdminPanel_1.0.zip" download aria-label="Скачать MilitAnt 1.0">Скачать, 0,7 МБ</a></li>
+    <li><span><b>PUKEY GODDESS SHOT TRICK</b> 1.0</span><a class="btn btn-ghost" href="downloads/Pukey_AdminPanel_1.0.zip" download aria-label="Скачать PUKEY GODDESS SHOT TRICK 1.0">Скачать, 8,7 МБ</a></li>
+  </ul>
+</div></section>
+
+<!-- ============ ORDER + SUPPORT ============ -->
+<style>
+  .duo{display:grid;grid-template-columns:1.25fr 1fr;border:1px solid var(--line);border-radius:26px;overflow:hidden}
+  .duo>div{padding:52px 48px}
+  .duo>div:first-child{background:var(--red);color:var(--ink)}
+  .duo h2{font-size:clamp(25px,3vw,34px);text-wrap:balance}
+  .duo>div{display:flex;flex-direction:column;align-items:flex-start}
+  .duo p{margin:16px 0 28px;max-width:50ch}
+  .duo>div:last-child p{color:var(--dim)}
+  .duo .dark{background:var(--ink);color:var(--txt)}
+  .duo .dark:hover{background:#2c1118}
+  .tgt{display:block;margin-top:16px;font-weight:600}
+  @media(max-width:860px){.duo{grid-template-columns:1fr}.duo>div{padding:36px 26px}}
+</style>
+<section class="sec" id="order"><div class="wrap"><div class="duo">
+  <div>
+    <h2>Нужен мод для твоей игры?</h2>
+    <p id="orderText"></p>
+    <a class="btn dark" id="orderTg" href="#" target="_blank" rel="noopener">Заказать в Telegram</a>
+  </div>
+  <div id="support">
+    <h2>Нашёл баг?</h2>
+    <p>Напиши, в какой игре и что сломалось. Идеи для новых функций тоже присылай.</p>
+    <a class="btn btn-ghost" id="supTg" href="#" target="_blank" rel="noopener">Написать в Telegram</a>
+    <span class="tgt" id="supHandle">@No_arniHSAH</span>
+  </div>
+</div></div></section>
+
+<!-- ============ GUIDE (страница инструкции, адрес #guide/...) ============ -->
+<style>
+  #guide{display:none;min-height:80vh;padding:40px 0 0}
+  body.g-on #guide{display:block}
+  body.g-on>header,body.g-on>section:not(#guide){display:none}
+  #guide .wrap{max-width:760px}
+  .g-back{display:inline-block;padding:10px 0;margin-bottom:14px;color:var(--dim);font-weight:600;font-size:14.5px}
+  .g-back:hover{color:var(--txt)}
+  #guide h1{font-size:clamp(26px,6vw,38px);overflow-wrap:anywhere}
+  .g-dl{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:14.5px}
+  #dlFail{position:fixed;z-index:90;left:16px;right:16px;bottom:16px;max-width:560px;margin:auto;display:flex;gap:16px;align-items:center;background:#2a1418;border:1px solid var(--red);border-radius:16px;padding:16px 18px;font-size:15px;box-shadow:0 12px 40px rgba(0,0,0,.6)}
+  #dlFail a{color:var(--gold);text-decoration:underline}
+  #dlFail small{display:block;color:var(--dim);font-size:13px;margin-top:4px;overflow-wrap:anywhere}
+  #dlFail button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;font-weight:600;cursor:pointer}
+  .g-dl.go{border-color:rgba(57,217,138,.45)}
+  .g-dl.go b{color:var(--green)}
+  .g-dl a{color:var(--gold);font-weight:700;padding:6px 0}
+  #guide h2{font-size:21px;margin:44px 0 10px}
+  #guide .steps2 li{overflow-wrap:anywhere}
+  .g-keys{list-style:none;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;margin-top:12px}
+  .g-keys li{display:grid;grid-template-columns:minmax(110px,190px) 1fr;gap:14px;padding:11px 16px;font-size:14.5px;border-top:1px solid var(--line)}
+  .g-keys li:first-child{border-top:none}
+  .g-keys b{color:var(--gold)}
+  .g-text{color:var(--dim);font-size:15px;overflow-wrap:anywhere}
+  </style>
+<section id="guide"><div class="wrap" id="guideBox"></div></section>
+
+<footer id="foot" style="border-top:1px solid var(--line);padding:34px 0;margin-top:112px;text-align:center;color:var(--dim);font-size:13px">
+  <div class="wrap">
+    <p><b style="color:var(--txt)">OVERLORD</b>. Играй с модами в своих лобби, а не против чужих.</p>
+    
+  </div>
+</footer>
+
+<!-- мелкая кнопка-шестерёнка для админки -->
+<button id="gear" title="Админ" style="position:fixed;right:16px;bottom:16px;z-index:60;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#16161c;color:#555;font-size:18px;cursor:pointer;opacity:.5">⚙</button>
+
+<!-- ======================= ADMIN PANEL ======================= -->
+<style>
+  #admMask{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:30px 14px}
+  #admMask.on{display:flex}
+  .adm{width:100%;max-width:760px;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:24px}
+  .adm h2{font-size:22px}
+  .adm .muted{color:var(--dim);font-size:13.5px;margin-top:4px}
+  .adm .block{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+  .adm .block h3{font-size:15px;color:var(--red);margin-bottom:12px}
+  .adm label{display:block;font-size:12.5px;color:var(--dim);margin:10px 0 4px}
+  .adm input,.adm textarea{width:100%;background:#0e0e12;border:1px solid var(--line);border-radius:9px;color:var(--txt);padding:9px 11px;font-family:inherit;font-size:14px}
+  .adm textarea{min-height:70px;resize:vertical}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;position:relative}
+  .item .del{position:absolute;right:10px;top:10px;background:#2a1416;border:1px solid #512;color:#ff6b6b;border-radius:7px;padding:3px 9px;font-size:12px;font-weight:700;cursor:pointer}
+  .addbtn{background:#1b1b22;border:1px dashed var(--line);color:var(--txt);border-radius:10px;padding:9px 14px;font-weight:700;font-size:13.5px;cursor:pointer;width:100%}
+  .adm .actions{position:sticky;bottom:0;background:var(--bg2);margin-top:22px;padding-top:16px;border-top:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap}
+  @media(max-width:560px){.row2{grid-template-columns:1fr}}
+</style>
+<div id="admMask">
+  <div class="adm">
+    <h2>⚙ Админка OVERLORD</h2>
+    <p class="muted">Меняй тут всё и жми «Сохранить». Чтобы изменения увидели ДРУГИЕ — нажми «Скачать index.html», положи файл в папку OVERLORD_site и перетащи на Netlify всю папку. Один index.html без папки downloads не заливай: скачивание модов сломается.</p>
+
+    <div class="block">
+      <h3>Основное</h3>
+      <div class="row2">
+        <div><label>Версия мода</label><input id="aVer"></div>
+        <div><label>Ссылка «Скачать мод» (Google Drive и т.п.)</label><input id="aDl" placeholder="https://..."></div>
+      </div>
+      <div class="row2">
+        <div><label>Ссылка на Telegram</label><input id="aTg" placeholder="https://t.me/..."></div>
+        <div><label>Ник в Telegram (с @)</label><input id="aTgh" placeholder="@..."></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3>Список изменений (обновления)</h3>
+      <div id="aLog"></div>
+      <button class="addbtn" id="aLogAdd">+ Добавить запись</button>
+    </div>
+
+    <div class="block">
+      <h3>Мои моды для других игр</h3>
+      <div id="aMods"></div>
+      <button class="addbtn" id="aModsAdd">+ Добавить мод</button>
+    </div>
+
+    <div class="block">
+      <h3>Текст «Моды на заказ»</h3>
+      <textarea id="aOrder"></textarea>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-red" id="aSave">💾 Сохранить</button>
+      <button class="btn btn-ghost" id="aExport">⬇ Скачать index.html</button>
+      <button class="btn btn-ghost" id="aClose">Закрыть</button>
+      <button class="btn btn-ghost" id="aReset" style="margin-left:auto;color:#ff6b6b">Сбросить черновик</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= ДАННЫЕ САЙТА ======================= -->
+<script>
+/*BAKED_START*/
+const BAKED = {
+  "build": "2026-12-30i",
+  "version": "1.63.0",
+  "download": "downloads/OVERLORD.exe",
+  "telegram": "https://t.me/No_arniHSAH",
+  "tgHandle": "@No_arniHSAH",
+  "order": "Нужен мод или админ-панель для своей игры? Напиши мне в Telegram — расскажи, какая игра и какие функции хочешь, и я скажу, реально ли это и сколько займёт. Делаю под заказ.",
+  "mods": [
+    {
+      "name": "Установщик для всех игр",
+      "desc": "Одна программа вместо одиннадцати: выбираешь игру, и она сама ставит мод. R.E.P.O., PEAK, Content Warning, Baldi's Basics Plus, Baldi's Basics Classic, Undertale, Buckshot Roulette, Escape the Backrooms, Backrooms: Escape Together, MilitAnt и PUKEY GODDESS.",
+      "status": "Готов",
+      "url": "downloads/OVERLORD.exe",
+      "guide": {
+        "steps": "Закрой игру, если она запущена.\nСкачается сразу программа. Открой `OVERLORD.exe`. Если браузер спросит, оставить ли файл, нажми **«Сохранить»** или **«Оставить»**.\nЕсли Windows покажет синее окно **«Система Windows защитила ваш компьютер»**, нажми **«Подробнее»**, потом **«Выполнить в любом случае»**. Так бывает с новыми программами без платной подписи.\nНажми **«Да»** и выбери игру. Серым отмечены игры, которых программа не нашла: на них можно нажать и указать папку самому.\nВыбери, куда поставить мод. R.E.P.O. ставится в **Steam**, **r2modman** или **Thunderstore**, остальные моды только в **Steam**.\nПодожди пару секунд. Когда появится окно «Мод добавлен!», запускай игру.",
+        "keys": "F9: панель в R.E.P.O. и PEAK\nInsert или F1: панель в остальных играх",
+        "check": "Закрой игру, открой `OVERLORD.exe` ещё раз и поставь мод заново.",
+        "note": "Программа ставит только моды, сами игры должны быть у тебя в Steam. Чтобы удалить мод, открой её снова и нажми «Удалить мод»: файлы игры вернутся как были."
+      }
+    },
+    {
+      "name": "R.E.P.O. — OVERLORD",
+      "desc": "Главная панель: подсветка, спавн, размеры, двери, смена голоса, редактор карты и ещё 80 функций. Новое: все вещи и монстры по-русски, 3D-модель перед спавном, 19 дверей и вырезанные из игры предметы, новая подсветка: обводка по форме тела, свои цвета, выбор игроков и монстров. Оружие игроков белыми 3D-моделями, ещё 10 слотов, 40 видов панели, защита от пропасти в гонке. 49 шейдеров с картинками, 9 из них в духе майнкрафта. Телефон со звонками, играми и настоящим браузером: Google, YouTube, переводчик и любые сайты. Своё место в лобби и лицо крупно. Новый босс Lord. Выдача денег. Коробки с 20 скинами. Карманное измерение. Сохранение катки прямо посреди уровня и радио из магазина. Вещи из убитых монстров с настройкой баланса. Стены, мостики и горки.",
+      "status": "Готов",
+      "url": "downloads/OVERLORD_REPO_Setup.exe",
+      "guide": {
+        "steps": "Закрой игру, если она запущена.\nСкачается сразу программа. Открой `OVERLORD_REPO_Setup.exe`. Если браузер спросит, оставить ли файл, нажми **«Сохранить»** или **«Оставить»**.\nЕсли Windows покажет синее окно **«Система Windows защитила ваш компьютер»**, нажми **«Подробнее»**, потом **«Выполнить в любом случае»**. Так бывает с новыми программами без платной подписи.\nНажми **«Да»** и выбери, куда поставить мод: **Steam**, **r2modman** или **Thunderstore**. Для r2modman и Thunderstore в профиле уже должен стоять BepInExPack. Игру программа найдёт сама, а если не найдёт, попросит указать папку. На столе появится чёрное существо на лавочке: так задумано, оно исчезнет вместе с программой.\nЗапусти игру через Steam и нажми `F9`. Откроется панель OVERLORD.",
+        "keys": "F9 — открыть панель",
+        "check": "Файл `winhttp.dll` и папка `BepInEx` должны лежать рядом с `REPO.exe`, а не внутри ещё одной папки `OVERLORD_1.63.0`.",
+        "note": "Личные функции (ESP, полёт, бессмертие себе) работают всегда. Чтобы действовать на других игроков, такая же версия мода нужна и хозяину лобби. Если играешь через r2modman или Thunderstore Mod Manager, скачай отдельную версию для них. Спавн, меню на F и стрельба на G в чужом лобби работают, если у хоста такая же версия и он дал тебе роль во вкладке «Роли»."
+      },
+      "manual": {
+        "url": "downloads/OVERLORD_REPO_1.63.0.zip",
+        "steps": "Архив скачался в папку «Загрузки». Нажми на него правой кнопкой → **«Извлечь всё»**.\nЗакрой игру, если она запущена.\nОткрой **Steam**, нажми правой кнопкой на **R.E.P.O.** → **Управление** → **Просмотреть локальные файлы**. Откроется папка игры, в ней лежит `REPO.exe`.\nОткрой распакованную папку `OVERLORD_1.63.0`, выдели **всё внутри** (`winhttp.dll`, папку `BepInEx` и остальное) и скопируй.\nВставь это в папку игры. Если Windows спросит, заменить ли файлы, соглашайся.\nЗапусти игру через Steam и нажми `F9`. Откроется панель OVERLORD."
+      }
+    },
+    {
+      "name": "R.E.P.O. для r2modman и Thunderstore",
+      "desc": "Та же OVERLORD 1.63.0, но для менеджеров модов. Ставится через Import local mod.",
+      "status": "Готов",
+      "url": "downloads/OVERLORD_r2modman_Thunderstore_1.63.0.zip",
+      "guide": {
+        "steps": "Архив скачался в папку «Загрузки». **Распаковывать его не нужно.**\nОткрой **r2modman** или **Thunderstore Mod Manager**, выбери игру **R.E.P.O.** и свой профиль.\nОткрой вкладку **Online**, найди **BepInExPack** и нажми **Download**. Без него мод не запустится.\nЕсли в профиле уже стоит старая версия этого мода, удали её.\nОткрой **Settings** и нажми **Import local mod**. Выбери скачанный zip и подтверди.\nНажми **Start modded**. В игре нажми `F9`. Откроется панель OVERLORD.",
+        "keys": "F9 — открыть панель",
+        "check": "Во вкладке Installed должны быть включены два мода: `BepInExPack` и `OVERLORD`.",
+        "note": "Запускай игру кнопкой Start modded, а не через Steam, иначе моды не загрузятся. Не ставь одновременно эту версию и версию для папки игры. Спавн, меню на F и стрельба на G в чужом лобби работают, если у хоста такая же версия и он дал тебе роль во вкладке «Роли»."
+      }
+    },
+    {
+      "name": "PEAK",
+      "desc": "Версия 1.5.0. Бессмертие, бесконечная стамина и вторая стамина, полёт и сквозь стены. Любой предмет по-русски с 3D-моделью. Удача: из сундуков падает то, что выберешь. Телепорт друзей, друг на спине, лобби до 20 игроков, подсветка, монстры Рогатый и Жердяй. 40 видов панели.",
+      "status": "Бета",
+      "url": "downloads/OVERLORD_PEAK_Setup.exe",
+      "guide": {
+        "steps": "Закрой игру, если она запущена.\nСкачается сразу программа. Открой `OVERLORD_PEAK_Setup.exe`. Если браузер спросит, оставить ли файл, нажми **«Сохранить»** или **«Оставить»**.\nЕсли Windows покажет синее окно **«Система Windows защитила ваш компьютер»**, нажми **«Подробнее»**, потом **«Выполнить в любом случае»**. Так бывает с новыми программами без платной подписи.\nНажми **«Да»** и выбери **Steam**. Игру программа найдёт сама, а если не найдёт, попросит указать папку.\nЗапусти игру через Steam и нажми `F9` или `Insert`. Первый запуск дольше обычного.",
+        "keys": "F9 или Insert: панель\nF5: бессмертие\nF6: полёт\nF7: сквозь стены\nH: посадить друга на спину и снять",
+        "check": "Файл `winhttp.dll` и папка `BepInEx` должны лежать рядом с `PEAK.exe`.",
+        "note": "Бессмертие, стамина, полёт и подсветка работают всегда. Спавн, удачу, время и телепорт друзей делает хост: если хост не ты, такой же мод нужен ему. Больше 4 игроков пускает хост с модом, остальным мод для входа не нужен. Рогатого видят те, у кого стоит мод."
+      },
+      "manual": {
+        "url": "downloads/PEAK_AdminPanel_1.5.0.zip",
+        "steps": "Архив скачался в папку «Загрузки». Нажми на него правой кнопкой → **«Извлечь всё»**.\nЗакрой игру, если она запущена.\nОткрой **Steam**, нажми правой кнопкой на **PEAK** → **Управление** → **Просмотреть локальные файлы**.\nСкопируй **всё** из распакованной папки (`winhttp.dll`, папку `BepInEx` и остальное) в папку игры и согласись на замену.\nЗапусти игру через Steam и нажми `F9`."
+      }
+    },
+    {
+      "name": "Content Warning",
+      "desc": "Версия 1.0.2. Деньги, любой день от 1 до 10 000, все предметы по-русски с 3D-моделью, вызов монстров, полёт и сквозь стены, скорость и прыжок, подсветка. Красивая графика: 12 готовых видов и свои настройки. 40 видов панели.",
+      "status": "Бета",
+      "url": "downloads/OVERLORD_ContentWarning_Setup.exe",
+      "guide": {
+        "steps": "Закрой игру, если она запущена.\nСкачается сразу программа. Открой `OVERLORD_ContentWarning_Setup.exe`. Если браузер спросит, оставить ли файл, нажми **«Сохранить»** или **«Оставить»**.\nЕсли Windows покажет синее окно **«Система Windows защитила ваш компьютер»**, нажми **«Подробнее»**, потом **«Выполнить в любом случае»**. Так бывает с новыми программами без платной подписи.\nНажми **«Да»** и выбери **Steam**. Игру программа найдёт сама, а если не найдёт, попросит указать папку.\nЗапусти игру через Steam и нажми `F9` или `Insert`. Первый запуск дольше обычного.",
+        "keys": "F9 или Insert: панель\nF5: бессмертие\nF6: полёт\nF7: сквозь стены",
+        "check": "Файл `winhttp.dll` и папка `BepInEx` должны лежать рядом с `Content Warning.exe`.",
+        "note": "Бессмертие, скорость, полёт, подсветка и графика работают всегда. Деньги, дни, монстров и предметы меняет хост."
+      },
+      "manual": {
+        "url": "downloads/ContentWarning_AdminPanel_1.0.2.zip",
+        "steps": "Архив скачался в папку «Загрузки». Нажми на него правой кнопкой → **«Извлечь всё»**.\nЗакрой игру, если она запущена.\nОткрой **Steam**, нажми правой кнопкой на **Content Warning** → **Управление** → **Просмотреть локальные файлы**.\nСкопируй **всё** из распакованной папки (`winhttp.dll`, папку `BepInEx` и остальное) в папку игры и согласись на замену.\nЗапусти игру через Steam и нажми `F9`."
+      }
+    },
+    {
+      "name": "Baldi's Basics Plus",
+      "desc": "Версия 1.3. Бессмертие, бесконечная стамина, скорость, сквозь стены. Любой предмет по-русски, предметы не тратятся. Собрать все тетради, открыть двери и карту, вызвать персонажей. Подсветка с контуром и два монстра, от которых надо убегать: Рогатый и Жердяй. 40 видов панели.",
+      "status": "Бета",
+      "url": "downloads/OVERLORD_Baldi_Setup.exe",
+      "guide": {
+        "steps": "Закрой игру, если она запущена.\nСкачается сразу программа. Открой `OVERLORD_Baldi_Setup.exe`. Если браузер спросит, оставить ли файл, нажми **«Сохранить»** или **«Оставить»**.\nЕсли Windows покажет синее окно **«Система Windows защитила ваш компьютер»**, нажми **«Подробнее»**, потом **«Выполнить в любом случае»**. Так бывает с новыми программами без платной подписи.\nНажми **«Да»** и выбери **Steam**. Игру программа найдёт сама, а если не найдёт, попросит указать папку.\nЗапусти игру через Steam и нажми `F9` или `Insert`. Первый запуск дольше обычного.",
+        "keys": "F9 или Insert: панель\nF5: бессмертие\nF6: скорость ×2\nF7: сквозь стены",
+        "check": "Файл `winhttp.dll` и папка `BepInEx` должны лежать рядом с `BALDI.exe`.",
+        "note": "Игра одиночная, поэтому работает всё."
+      },
+      "manual": {
+        "url": "downloads/Baldi_AdminPanel_1.3.0.zip",
+        "steps": "Архив скачался в папку «Загрузки». Нажми на него правой кнопкой → **«Извлечь всё»**.\nЗакрой игру, если она запущена.\nОткрой **Steam**, нажми правой кнопкой на **Baldi's Basics Plus** → **Управление** → **Просмотреть локальные файлы**.\nСкопируй **всё** из распакованной папки (`winhttp.dll`, папку `BepInEx` и остальное) в папку игры и согласись на замену.\nЗапусти игру через Steam и нажми `F9`."
+      }
+    },
+    {
+      "name": "Baldi's Basics Classic",
+      "desc": "Версия 1.1, для Baldi's Basics Classic Remastered. Бессмертие, бесконечная стамина, скорость, сквозь стены, решать примеры за тебя. Любой предмет, все тетради, двери, вызов персонажей. Подсветка с контуром и два монстра: Рогатый и Жердяй. 40 видов панели.",
+      "status": "Бета",
+      "url": "downloads/OVERLORD_BaldiClassic_Setup.exe",
+      "guide": {
+        "steps": "Закрой игру, если она запущена.\nСкачается сразу программа. Открой `OVERLORD_BaldiClassic_Setup.exe`. Если браузер спросит, оставить ли файл, нажми **«Сохранить»** или **«Оставить»**.\nЕсли Windows покажет синее окно **«Система Windows защитила ваш компьютер»**, нажми **«Подробнее»**, потом **«Выполнить в любом случае»**. Так бывает с новыми программами без платной подписи.\nНажми **«Да»** и выбери **Steam**. Игру программа найдёт сама, а если не найдёт, попросит указать папку.\nЗапусти игру через Steam и нажми `F9` или `Insert`. Первый запуск дольше обычного.",
+        "keys": "F9 или Insert: панель\nF5: бессмертие\nF6: скорость ×2\nF7: сквозь стены",
+        "check": "Файл `winhttp.dll` и папка `BepInEx` должны лежать рядом с `BALDI.exe`.",
+        "note": "Игра одиночная, поэтому работает всё."
+      },
+      "manual": {
+        "url": "downloads/BaldiClassic_AdminPanel_1.1.0.zip",
+        "steps": "Архив скачался в папку «Загрузки». Нажми на него правой кнопкой → **«Извлечь всё»**.\nЗакрой игру, если она запущена.\nОткрой **Steam**, нажми правой кнопкой на **Baldi's Basics Classic** → **Управление** → **Просмотреть локальные файлы**.\nСкопируй **всё** из распакованной папки (`winhttp.dll`, папку `BepInEx` и остальное) в папку игры и согласись на замену.\nЗапусти игру через Steam и нажми `F9`."
+      }
+    },
+    {
+      "name": "Undertale",
+      "desc": "Версия 1.3. Лечение, бессмертие, уровень LV, золото, любые предметы, оружие и броня по-русски. Удар всегда в центр, урон до одного удара, «Убить всех» и «Пощадить всех». Бой с любым врагом игры в любой момент, телепорт, три концовки, автопрохождение и два своих босса, Рогатый и Жердяй: 4 фазы и 13 атак у каждого. 40 видов панели.",
+      "status": "Бета",
+      "url": "downloads/OVERLORD_Undertale_Setup.exe",
+      "guide": {
+        "steps": "Закрой игру, если она запущена.\nСкачается сразу программа. Открой `OVERLORD_Undertale_Setup.exe`. Если браузер спросит, оставить ли файл, нажми **«Сохранить»** или **«Оставить»**.\nЕсли Windows покажет синее окно **«Система Windows защитила ваш компьютер»**, нажми **«Подробнее»**, потом **«Выполнить в любом случае»**. Так бывает с новыми программами без платной подписи.\nНажми **«Да»** и выбери **Steam**. Игру программа найдёт сама, а если не найдёт, попросит указать папку.\nЗапусти игру через Steam и нажми `F9` или `Insert`.",
+        "keys": "F9 или Insert: панель\nМышь: все кнопки в панели",
+        "check": "Нужна версия Undertale 1.08 из Steam. Если программа пишет, что версия другая, проверь файлы игры в Steam и открой её ещё раз.",
+        "note": "После концовки «Геноцид» игра сама удаляет сохранения. Панель делает копию перед концовкой, вернуть её можно во вкладке «Концовки»."
+      }
+    },
+    {
+      "name": "Buckshot Roulette",
+      "desc": "Версия 1.1. Видно каждый патрон, смена патрона, бесконечные патроны и предметы, бессмертие. С друзьями: общая подсказка патрона.",
+      "status": "Бета",
+      "url": "downloads/OVERLORD_Buckshot_Setup.exe",
+      "guide": {
+        "steps": "Закрой игру, если она запущена.\nСкачается сразу программа. Открой `OVERLORD_Buckshot_Setup.exe`. Если браузер спросит, оставить ли файл, нажми **«Сохранить»** или **«Оставить»**.\nЕсли Windows покажет синее окно **«Система Windows защитила ваш компьютер»**, нажми **«Подробнее»**, потом **«Выполнить в любом случае»**. Так бывает с новыми программами без платной подписи.\nНажми **«Да»** и выбери, куда поставить мод: **Steam**. Игру программа найдёт сама, а если не найдёт, попросит указать папку. На столе появится чёрное существо на лавочке: так задумано, оно исчезнет вместе с программой.\nЗапусти игру через Steam, начни игру **против дилера** и нажми `Insert` или `F1`.",
+        "keys": "Insert или F1 — меню\nF2 — подсказка патрона\nF3 — поменять текущий патрон\nF4 — полное здоровье\nF5 — бессмертие\nF6 — бесконечные патроны\nF7 — согласен на подсказку с друзьями",
+        "check": "Файлы `override.cfg` и `INSTALL.bat` и папка `BRPanel` должны лежать рядом с `Buckshot Roulette.exe`.",
+        "note": "С друзьями работает только общая подсказка патрона: панель 1.1 нужна каждому в лобби, и каждый должен нажать `F7`. Всё остальное работает только против дилера. Пока ты пользуешься панелью против дилера, рекорды и достижения в Steam не отправляются. Чтобы убрать мод, удали `override.cfg` и папку `BRPanel`."
+      },
+      "manual": {
+        "url": "downloads/Buckshot_Panel.zip",
+        "steps": "Архив скачался в папку «Загрузки». Нажми на него правой кнопкой → **«Извлечь всё»**.\nЗакрой игру, если она запущена.\nОткрой **Steam**, нажми правой кнопкой на **Buckshot Roulette** → **Управление** → **Просмотреть локальные файлы**.\nОткрой папку `Buckshot Roulette_windows`. В ней лежит `Buckshot Roulette.exe`.\nСкопируй туда всё из архива: папку `BRPanel`, файлы `override.cfg` и `INSTALL.bat`.\nЗапусти `INSTALL.bat` один раз. Он пропишет путь к моду.\nЗапусти игру через Steam, начни игру **против дилера** и нажми `Insert` или `F1`."
+      }
+    },
+    {
+      "name": "Escape the Backrooms",
+      "desc": "Версия 1.7. Рамка и свечение у вещей, яркость подсветки, названия по-русски. Меню нажимается мышкой, третье лицо, свободная камера, монстр-питомец, рулетка событий. Полёт сквозь стены, указатель на выход, коды замков. Головоломки решаются сами.",
+      "status": "Бета",
+      "url": "downloads/OVERLORD_EscapeTheBackrooms_Setup.exe",
+      "guide": {
+        "steps": "Закрой игру, если она запущена.\nСкачается сразу программа. Открой `OVERLORD_EscapeTheBackrooms_Setup.exe`. Если браузер спросит, оставить ли файл, нажми **«Сохранить»** или **«Оставить»**.\nЕсли Windows покажет синее окно **«Система Windows защитила ваш компьютер»**, нажми **«Подробнее»**, потом **«Выполнить в любом случае»**. Так бывает с новыми программами без платной подписи.\nНажми **«Да»** и выбери, куда поставить мод: **Steam**. Игру программа найдёт сама, а если не найдёт, попросит указать папку. На столе появится чёрное существо на лавочке: так задумано, оно исчезнет вместе с программой.\nЗапусти игру и нажми `Insert`. Откроется меню.",
+        "keys": "Insert или F1 — меню\nF2 — решить ближайшую головоломку\nF3 — удалить ближайшего монстра\nF4 — бесконечный рассудок\nF5 — бессмертие\nF6 — полёт сквозь всё\nF7 — ходить сквозь стены\nF8 — вернуться на безопасное место\nF9 — к выходу",
+        "check": "Файл `dwmapi.dll` и папка `ue4ss` должны лежать в `EscapeTheBackrooms\\Binaries\\Win64`, рядом с `Backrooms-Win64-Shipping.exe`.",
+        "note": "Головоломки панель решает сама, когда ты подходишь на 3 метра. Это можно выключить во вкладке «Мини-игры». Полная сила — когда ты хост. Чтобы убрать мод, удали `dwmapi.dll` и папку `ue4ss` из `EscapeTheBackrooms\\Binaries\\Win64`."
+      },
+      "manual": {
+        "url": "downloads/EscapeTheBackrooms_Panel.zip",
+        "steps": "Архив скачался в папку «Загрузки». Нажми на него правой кнопкой → **«Извлечь всё»**.\nЗакрой игру, если она запущена.\nОткрой **Steam**, нажми правой кнопкой на **Escape the Backrooms** → **Управление** → **Просмотреть локальные файлы**. Откроется папка игры, внутри есть папка `EscapeTheBackrooms`.\nСкопируй из архива папку `EscapeTheBackrooms` и вставь в папку игры. Она объединится с такой же папкой; на вопрос о замене соглашайся.\nЗапусти игру и нажми `Insert`. Откроется меню."
+      }
+    },
+    {
+      "name": "Backrooms: Escape Together",
+      "desc": "Версия 1.5. На уровне веселья видно дыры-телепорты. Саундпад слышно в голосовом чате. Рамка и свечение у вещей, меню нажимается мышкой, полёт сквозь стены, указатель на выход, 81 предмет, коды с мониторов на экране.",
+      "status": "Бета",
+      "url": "downloads/OVERLORD_BackroomsTogether_Setup.exe",
+      "guide": {
+        "steps": "Закрой игру, если она запущена.\nСкачается сразу программа. Открой `OVERLORD_BackroomsTogether_Setup.exe`. Если браузер спросит, оставить ли файл, нажми **«Сохранить»** или **«Оставить»**.\nЕсли Windows покажет синее окно **«Система Windows защитила ваш компьютер»**, нажми **«Подробнее»**, потом **«Выполнить в любом случае»**. Так бывает с новыми программами без платной подписи.\nНажми **«Да»** и выбери, куда поставить мод: **Steam**. Игру программа найдёт сама, а если не найдёт, попросит указать папку. На столе появится чёрное существо на лавочке: так задумано, оно исчезнет вместе с программой.\nНа уровне нажми `Insert` или `F1`. Откроется меню.",
+        "keys": "Insert или F1 — меню\nF2 — подсветка (ESP)\nF3 или колёсико мыши — телепорт туда, куда смотришь\nF4 — бесконечный рассудок\nF5 — бессмертие\nF6 — полёт сквозь всё\nF7 — ходить сквозь стены\nF8 — вернуться на безопасное место\nF9 — к выходу",
+        "check": "Файл `dwmapi.dll` и папка `ue4ss` должны лежать в `BET\\Binaries\\Win64`, рядом с `BETGameSteam-Win64-Shipping.exe`.",
+        "note": "Головоломки панель решает сама, когда ты подходишь на 3 метра. Это можно выключить во вкладке «Головоломки». Предметы, уровни и бессмертие работают, только когда ты хост. Кнопка «Открыть все уровни» меняет сохранение навсегда. Чтобы убрать мод, удали `dwmapi.dll` и папку `ue4ss` из `BET\\Binaries\\Win64`."
+      },
+      "manual": {
+        "url": "downloads/BackroomsEscapeTogether_Panel.zip",
+        "steps": "Архив скачался в папку «Загрузки». Нажми на него правой кнопкой → **«Извлечь всё»**.\nЗакрой игру, если она запущена.\nОткрой **Steam**, нажми правой кнопкой на **Backrooms: Escape Together** → **Управление** → **Просмотреть локальные файлы**. Откроется папка игры, в ней лежат `BetGame.exe` и папка `BET`.\nСкопируй из архива папку `BET` и вставь в папку игры. Она объединится с такой же папкой; на вопрос о замене соглашайся.\nЗапусти игру и создай **свою** игру, чтобы быть хостом.\nНа уровне нажми `Insert` или `F1`. Откроется меню."
+      }
+    },
+    {
+      "name": "MilitAnt",
+      "desc": "Версия 1.7.0. Логово Рогатого: босс в 3 раза больше, 20 000 HP и 4 фазы. Запуск любого уровня и секретных миссий. Монстры Рогатый и Жердяй, по 10 000 HP у каждого и со своей музыкой: вызываешь их из панели прямо на свой уровень. Читы работают на испытаниях, меню больше и в стиле игры, хоррор-режим починен.",
+      "status": "Готов",
+      "url": "downloads/OVERLORD_MilitAnt_Setup.exe",
+      "guide": {
+        "steps": "Закрой игру, если она запущена.\nСкачается сразу программа. Открой `OVERLORD_MilitAnt_Setup.exe`. Если браузер спросит, оставить ли файл, нажми **«Сохранить»** или **«Оставить»**.\nЕсли Windows покажет синее окно **«Система Windows защитила ваш компьютер»**, нажми **«Подробнее»**, потом **«Выполнить в любом случае»**. Так бывает с новыми программами без платной подписи.\nНажми **«Да»** и выбери, куда поставить мод: **Steam**. Игру программа найдёт сама, а если не найдёт, попросит указать папку. На столе появится чёрное существо на лавочке: так задумано, оно исчезнет вместе с программой.\nЗапусти игру и нажми `Insert` или `Ё`. Откроется панель.",
+        "keys": "Insert или Ё — панель\nF — полёт (когда меню закрыто)\nJ — бесконечные прыжки\nK — убить всех врагов\nH — полное здоровье\nВкладка «Обзор» → «Вызвать Рогатого» — монстр появится рядом",
+        "check": "Файл `winhttp.dll` и папка `BepInEx` должны лежать рядом с `MilitAnt.exe`.",
+        "note": "Клавиши можно поменять в панели, во вкладке «Настройки». Нужный загрузчик BepInEx x86 уже в архиве, другой ставить не надо."
+      },
+      "manual": {
+        "url": "downloads/MilitAnt_AdminPanel_1.7.0.zip",
+        "steps": "Архив скачался в папку «Загрузки». Нажми на него правой кнопкой → **«Извлечь всё»**.\nЗакрой игру, если она запущена.\nОткрой **Steam**, нажми правой кнопкой на **MilitAnt** → **Управление** → **Просмотреть локальные файлы**. Откроется папка игры, в ней лежит `MilitAnt.exe`.\nОткрой распакованный архив, выдели **всё внутри** (`winhttp.dll`, `doorstop_config.ini`, папку `BepInEx` и остальное) и скопируй.\nВставь это в папку игры. Если Windows спросит, заменить ли файлы, соглашайся.\nЗапусти игру и нажми `Insert` или `Ё`. Откроется панель."
+      }
+    },
+    {
+      "name": "PUKEY GODDESS SHOT TRICK",
+      "desc": "Версия 2.0. Новое меню, крепость каждой рюмки на экране, бессмертие, монеты и свечи.",
+      "status": "Готов",
+      "url": "downloads/OVERLORD_Pukey_Setup.exe",
+      "guide": {
+        "steps": "Закрой игру, если она запущена.\nСкачается сразу программа. Открой `OVERLORD_Pukey_Setup.exe`. Если браузер спросит, оставить ли файл, нажми **«Сохранить»** или **«Оставить»**.\nЕсли Windows покажет синее окно **«Система Windows защитила ваш компьютер»**, нажми **«Подробнее»**, потом **«Выполнить в любом случае»**. Так бывает с новыми программами без платной подписи.\nНажми **«Да»** и выбери, куда поставить мод: **Steam**. Игру программа найдёт сама, а если не найдёт, попросит указать папку. На столе появится чёрное существо на лавочке: так задумано, оно исчезнет вместе с программой.\nЗапусти игру и нажми `F1`. Откроется меню.",
+        "keys": "F1 или Insert — меню\nF2 — крепость на рюмках\nF3 — +100 монет\nF4 — +1 свеча\nF5 — протрезветь\nF6 — бессмертие\nF7 — +5 к пределу опьянения\nF8 — открыть все напитки\nF9 — сохранить\nF11 — справка по игре",
+        "check": "Файл `dwmapi.dll` и папка `ue4ss` должны лежать в `PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64`.",
+        "note": "Чтобы убрать мод, удали `dwmapi.dll` и папку `ue4ss` из `PUKEY_GODDESS_SHOT_TRICK\\Binaries\\Win64`."
+      },
+      "manual": {
+        "url": "downloads/Pukey_AdminPanel.zip",
+        "steps": "Архив скачался в папку «Загрузки». Нажми на него правой кнопкой → **«Извлечь всё»**.\nЗакрой игру, если она запущена.\nОткрой **Steam**, нажми правой кнопкой на **PUKEY GODDESS SHOT TRICK** → **Управление** → **Просмотреть локальные файлы**. Откроется папка игры, внутри есть папка `PUKEY_GODDESS_SHOT_TRICK`.\nСкопируй из архива папку `PUKEY_GODDESS_SHOT_TRICK` и вставь в папку игры. Она объединится с такой же папкой; на вопрос о замене соглашайся.\nЗапусти игру и нажми `F1`. Откроется меню."
+      }
+    },
+    {
+      "name": "Курсоры для Windows",
+      "desc": "4 новых курсора: пиксельный меч, муравей, красная гранёная стрелка и фонарик. Над ссылками они меняют цвет.",
+      "status": "Готов",
+      "url": "downloads/OVERLORD_Cursors.zip",
+      "guide": {
+        "steps": "Нажми на скачанный архив правой кнопкой → **«Извлечь всё»**.\nОткрой папку курсора, который понравился.\nНажми правой кнопкой на `Установить.inf` → **«Установить»**. В Windows 11 сначала **«Показать дополнительные параметры»**.\nОткрой **Параметры мыши** → **«Указатели»**, выбери схему `OVERLORD` и нажми **«ОК»**.",
+        "keys": "",
+        "check": "",
+        "note": "Чтобы вернуть старый курсор, выбери там же схему «Windows по умолчанию»."
+      }
+    },
+    {
+      "name": "FNAF 1",
+      "desc": "Спавн-менеджер аниматроников. Пока в разработке — может, когда-нибудь получится доделать.",
+      "status": "В разработке",
+      "url": ""
+    },
+    {
+      "name": "Stick War: Legacy",
+      "desc": "Админ-панель для Stick War: Legacy.",
+      "status": "В разработке",
+      "url": ""
+    }
+  ],
+  "changelog": [
+    {
+      "ver": "R.E.P.O. 1.63.0",
+      "title": "Поздний вход, возврат вещей и покупки",
+      "text": "Кто заходит во время игры, сразу попадает на тот же уровень, без меню лобби поверх карты. Уровень перезагружается, но карта, лут, монстры и вещи остаются на местах. Кто вышел и зашёл снова, получает свои вещи и апгрейды. В грузовике появляется всё, что купили, и предметы можно покупать без ограничений. Настройки: F9, вкладка «Сервер»."
+    },
+    {
+      "ver": "Установщик",
+      "title": "Моды снова запускаются после установки",
+      "text": "Установщик записывал три файла неправильно, и моды не запускались совсем. Исправлено во всех установщиках. Скачай его заново и открой: он сам найдёт и починит то, что поставил раньше."
+    },
+    {
+      "ver": "Установщик",
+      "title": "Кнопка «Не работает?»",
+      "text": "Если мод не запускается, скачай установщик заново, открой его и нажми «Не работает?», потом «Починить». Он поставит загрузчик и мод заново, сам запустит игру из Steam и скажет, что мешает. Если не помогло, на рабочем столе появится файл OVERLORD_отчёт, его можно скинуть мне. Другие моды остаются."
+    },
+    {
+      "ver": "R.E.P.O. 1.62.0",
+      "title": "Летающее оружие, войд и запреты",
+      "text": "Биты и другое оружие летают за тобой и бьют того, на кого смотришь, или летят за курсором. Игрока можно отправить в войд, где он падает без конца. Каждому игроку можно запретить держать предметы, включать их, прыгать, бегать, открывать панель и другое."
+    },
+    {
+      "ver": "R.E.P.O. 1.61.0",
+      "title": "Ядерка и новая анимация Lord",
+      "text": "В панели появилась ядерка: боеголовка-ценность, которую можно сдать или уронить, и удар с неба. Уровням можно дать свои названия на экране загрузки. В измерении Vuris бьёт руками по пять раз подряд, пускает мины, которые ломают шесть плит, заражает пол и блокирует экран, всё под свой фонк. Lord анимирован заново: выпады, взмахи, вальс и поклоны."
+    },
+    {
+      "ver": "R.E.P.O. 1.60.0",
+      "title": "Новое измерение Vuris",
+      "text": "Добивания боссов, блокировка экрана и копия Vuris теперь работают и в одиночной игре. Копия вылезает у него из руки. Измерение нарисовано заново: красное небо, чёрное солнце и плиты из разбитых экранов. Vuris видно издалека и он нападает чаще. У Lord летает его собственная шпага."
+    },
+    {
+      "ver": "R.E.P.O. 1.59.1",
+      "title": "Vuris стал сильнейшим, Lord обновлён",
+      "text": "У Vuris 17 500 HP и 5 сбоев. Он выходит к игроку из телефона, ПК и телевизора, притворяется другими боссами и игроками, повторяет голос друга, взламывает админ-панель, а на пятом сбое утаскивает всех в своё измерение с платформами над пропастью. У Lord 15 000 HP, 4 новые способности, корона из шпаг и новое добивание: вальс и двенадцать шпаг."
+    },
+    {
+      "ver": "R.E.P.O. 1.59.0",
+      "title": "Vuris стал сильнейшим, Lord обновлён",
+      "text": "У Vuris 17 500 HP и 5 сбоев. Он притворяется другими боссами и игроками, повторяет голос друга, взламывает админ-панель, а на пятом сбое утаскивает всех в своё измерение с платформами над пропастью. У Lord 15 000 HP, 4 новые способности, корона из шпаг и новое добивание: вальс и двенадцать шпаг."
+    },
+    {
+      "ver": "R.E.P.O. 1.58.0",
+      "title": "Vuris вылезает из техники",
+      "text": "Экран белеет, и Vuris вылезает из телефона, компьютера или телевизора. Он может заблокировать твой экран: закрывай ошибки или отдай ему вещь. Вытаскивает копию себя с четырьмя руками, громко орёт, есть анимации добивания и смерти. Прыжок на Q умеет точно попадать в выбранного игрока. В телефоне листаются шортсы."
+    },
+    {
+      "ver": "R.E.P.O. 1.57.0",
+      "title": "Вещи и монстры в инвентарь",
+      "text": "Любую вещь или монстра можно убрать в слот клавишами 4 5 6 7 8 9 0, а потом достать. В слоте крутится 3D-модель. Vuris теперь есть в «Охоте» и «Битве», за победу над ним даётся сундук и достижение."
+    },
+    {
+      "ver": "R.E.P.O. 1.56.0",
+      "title": "Vuris и режим призрака",
+      "text": "Новый босс Vuris, один из самых сложных: 14 000 HP, 4 сбоя и 9 своих способностей. Он живёт в экранах: включишь телефон, компьютер или телевизор, и он выйдет рядом с тобой. Режим призрака: тебя никто не видит, а ты берёшь вещи, лечишь и стреляешь. Прыжок на Q показывает дугу и место приземления, есть хитбоксы и доводка до игрока. На карте по Tab видно игроков и монстров. Исправлено: после инвентаря игроки больше не летают сами."
+    },
+    {
+      "ver": "Установщик",
+      "title": "Находит нужный профиль",
+      "text": "Больше не показывает удалённые профили r2modman и Thunderstore. Находит профили, даже если папку с ними перенесли на другой диск. А если не нашёл, открой папку профиля, и он сам её увидит. Старый установщик обновится сам."
+    },
+    {
+      "ver": "R.E.P.O. 1.55.0",
+      "title": "Новый аимбот",
+      "text": "Аимбот наводится сам, без кнопки. Цель на выбор: монстры, игроки, все, случайная или кто-то один. Камера и оружие поворачиваются плавно, скорость настраивается. Можно поворачивать только оружие, а смотреть куда хочешь."
+    },
+    {
+      "ver": "R.E.P.O. 1.54.0",
+      "title": "Охота в полной тьме",
+      "text": "Во время «Охоты» на уровне гаснет весь свет. Каждый выбирает, чем светить: фонарик, три подвесных фонаря или фотоаппарат со вспышкой, которая слепит босса. У босса ночное зрение. А ещё новая коробка: красивее, с широким обзором, и фонарик из неё больше не светит."
+    },
+    {
+      "ver": "R.E.P.O. 1.53.0",
+      "title": "Охота от первого лица",
+      "text": "В «Охоте» теперь можно играть глазами босса. Он сразу в последней фазе, у него все способности, а игроков видно сквозь стены. ESP теперь работает на всю карту, и контур больше не пропадает вдали."
+    },
+    {
+      "ver": "R.E.P.O. 1.52.0",
+      "title": "Битва боссов, охота и достижения",
+      "text": "Битва: два босса дерутся, а вы ставите фишки на победителя. Охота: один игрок становится боссом, остальные прячутся. За победу над боссом остаётся сундук. В телефоне: достижения, метки на карте, группы. Умер игрок, и телевизор показывает последние 10 секунд."
+    },
+    {
+      "ver": "R.E.P.O. 1.50.0 и новый установщик",
+      "title": "Установщик обновляется сам",
+      "text": "При запуске установщик обновляет себя и все моды, которые ставил, до последней версии. Скачай его один раз заново. В R.E.P.O. полёт и ноуклип теперь работают и в кувырке: тело летит с тобой, не падает, и друзья это видят."
+    },
+    {
+      "ver": "R.E.P.O. 1.49.0",
+      "title": "Телефон всё помнит",
+      "text": "Чаты, фото, голосовые, лента с лайками и история звонков больше не пропадают после выхода из игры. Чтобы видеть ленту друг друга, всем нужна версия 1.49.0."
+    },
+    {
+      "ver": "R.E.P.O. 1.48.1",
+      "title": "Очередь видео, камеры друзей, SOS и лента",
+      "text": "На телевизоре: очередь видео, камеры друзей, битва змеек, караоке и помехи, когда рядом монстр. В телефоне: SOS, диктофон и лента с фото и лайками. Рогатый теперь сгорает в пепел, а Жердяй падает, как срубленное дерево. Исправлено: в одиночной игре боссы толкали, но не наносили урон."
+    },
+    {
+      "ver": "R.E.P.O. 1.47.0",
+      "title": "Чёткий телевизор и программы в игровом ПК",
+      "text": "Рядом с телевизором картинка чёткая, как на мониторе, видео по умолчанию 1080p. Кнопка K показывает видео на весь экран. Программы, файлы и папки с рабочего стола теперь открываются внутри игрового ПК."
+    },
+    {
+      "ver": "R.E.P.O. 1.45.0",
+      "title": "Новые способности монстров",
+      "text": "У Рогатого, Жердяя, Сутулого и Lord по три новые способности, у каждого свои. Монстры снова ранят игрока, если бессмертие выключено, а силу урона можно менять ползунком. С ног валят не чаще раза в 14 секунд. Когда Рогатый ест, можно вырваться: жми любые кнопки. У Рогатого, Жердяя и Сутулого новые смерти."
+    },
+    {
+      "ver": "Установщик",
+      "title": "Моды обновляются сами",
+      "text": "Установи мод новым установщиком один раз. Дальше R.E.P.O., PEAK, Content Warning, обе Baldi и MilitAnt сами скачают новую версию при запуске игры, останется её перезапустить. Для R.E.P.O. в r2modman и Thunderstore можно выбрать профиль, а другие моды в нём останутся на месте."
+    },
+    {
+      "ver": "R.E.P.O. 1.44.0",
+      "title": "Добивания монстров",
+      "text": "Рогатый валит игрока на пол и съедает по частям. Жердяй утаскивает под пол, Сутулый кружит вокруг игрока грехи, Lord кланяется и протыкает шпагой. Всё происходит прямо в игре. Мод 1.44.0 нужен и хосту, и друзьям."
+    },
+    {
+      "ver": "R.E.P.O. 1.43.0",
+      "title": "Рогатый набирает скорость",
+      "text": "Если Рогатый заметил далёкого игрока, он понемногу разгоняется до 70 км/ч. Кого догонит, тот умирает сразу. На поворотах он теряет скорость, так что беги за угол. Мод 1.43.0 нужен и хосту, и друзьям."
+    },
+    {
+      "ver": "R.E.P.O. 1.42.0",
+      "title": "Монстры получают урон",
+      "text": "Выстрелы теперь попадают по Рогатому, Жердяю, Сутулому и Lord, а над ними видно, сколько сняли. От монстров можно спрятаться: они теряют игрока и идут его искать. У Рогатого и Жердяя появились вид спереди, сбоку и сзади."
+    },
+    {
+      "ver": "R.E.P.O. 1.41.0",
+      "title": "Сутулый для всех",
+      "text": "Новый монстр: ростом 5 метров, 15 000 HP, 5 фаз и 16 способностей. Вызвать его можно в панели. Чтобы все его видели, мод 1.41.0 нужен и хосту, и друзьям."
+    },
+    {
+      "ver": "R.E.P.O. 1.40.0",
+      "title": "Своя клавиша",
+      "text": "Клавишу панели, телефона и коробки можно сменить в меню REPOConfig прямо в игре. REPOConfig и MenuLib от REPOModding ставятся вместе с модом."
+    },
+    {
+      "ver": "R.E.P.O. 1.39.0",
+      "title": "Телевизор в HD",
+      "text": "Качество до 1080p и настройки прямо в пульте: перевесить, подвинуть, наклонить, рамка, подсветка под цвет видео. Друзья тоже могут включать видео, если разрешишь."
+    },
+    {
+      "ver": "R.E.P.O. 1.38.0",
+      "title": "Мебель для всех",
+      "text": "Кресло-качалку, стол, пианино и другие вещи теперь видят даже игроки без мода. А друзья с модом видят, какой сайт открыт у тебя в телефоне."
+    },
+    {
+      "ver": "R.E.P.O. 1.37.0",
+      "title": "Телевизор",
+      "text": "Повесь телевизор любого размера куда угодно и смотри с друзьями YouTube, Rutube, Twitch или экран своего ПК. И звонки с телефона на компьютер и обратно."
+    },
+    {
+      "ver": "R.E.P.O. 1.36.0",
+      "title": "Компьютер в игре",
+      "text": "Поставь стол с компьютером, подойди и нажми E. На экране твой настоящий рабочий стол, сайты, игры из Стима, магазин и мини-игры."
+    },
+    {
+      "ver": "R.E.P.O. 1.35.0",
+      "title": "Майнкрафт в телефоне",
+      "text": "Официальный бесплатный Minecraft Classic прямо на экране телефона. И «Мои игры»: запускай с телефона любые игры, которые стоят на ПК."
+    },
+    {
+      "ver": "R.E.P.O. 1.34.0",
+      "title": "Дискорд и Rutube в телефоне",
+      "text": "Два новых приложения. А если сайт не открылся, телефон теперь пишет почему."
+    },
+    {
+      "ver": "R.E.P.O. 1.33.0",
+      "title": "В лобби тебя видят все",
+      "text": "Место у грузовика, которое ты выбрал в лобби, теперь видят и друзья без мода."
+    },
+    {
+      "ver": "R.E.P.O. 1.32.0",
+      "title": "Новая гибель Lord",
+      "text": "Шпага вылетает у него из руки и втыкается в пол, он делает последний поклон и осыпается лепестками. Рядом остаются два мешка денег."
+    },
+    {
+      "ver": "R.E.P.O. 1.31.2",
+      "title": "Интернет в телефоне",
+      "text": "Настоящий браузер на экране телефона: Google, YouTube со звуком, Переводчик, Телеграм, TikTok, Twitch и любые сайты. Видео можно открыть на большом экране, а чужую страницу перевести одной кнопкой."
+    },
+    {
+      "ver": "R.E.P.O. 1.30.0",
+      "title": "Своё место в лобби",
+      "text": "Кнопка «Я в лобби» справа сверху: встань на грузовик, слева от него, у колеса или покажи лицо крупно. Себя можно таскать мышкой, а машину спрятать."
+    },
+    {
+      "ver": "R.E.P.O. 1.29.0",
+      "title": "Босс Lord",
+      "text": "Красный занавес на выходе, 16 способностей и своя свита в каждой фазе. В телефоне появились Google и часы с таймером и будильником."
+    },
+    {
+      "ver": "R.E.P.O. 1.28.0",
+      "title": "Телефон в руке и выдача денег",
+      "text": "Друзья видят телефон у тебя в руке, его чехол и экран. Внутри Стим, банк, доставка, такси, 10 мини-игр и своя музыка с ПК. Из панели можно выдать деньги команде. Коробка новая, с 20 скинами."
+    },
+    {
+      "ver": "R.E.P.O. 1.24.0",
+      "title": "Шейдеры как в майнкрафте",
+      "text": "9 новых видов в духе Complementary, BSL, SEUS и других: лучи и ореолы у ламп, мягкие тени, размытие вдали. Ещё накрутка пинга от -1 000 000 000 до +1 000 000 000 и цвет глаз без свечения."
+    },
+    {
+      "ver": "R.E.P.O. 1.22.0",
+      "title": "Большой телефон",
+      "text": "Карта, общий звонок, голосовые сообщения, крестики-нолики и гонка с другом, подарки фишками, магазин чехлов, обоев и рингтонов. Иногда звонит неизвестный номер."
+    },
+    {
+      "ver": "R.E.P.O. 1.18.2",
+      "title": "Телефон на клавише O",
+      "text": "Прежнюю клавишу P занимал портал. Теперь на экране есть значок телефона, внутри виден курсор, а в панели своя вкладка «Телефон»."
+    },
+    {
+      "ver": "R.E.P.O. 1.18.0",
+      "title": "Карманное измерение",
+      "text": "Огромная чёрная комната, из которой нельзя упасть. Туда можно забрать всех, нескольких или одного игрока, а потом вернуть обратно."
+    },
+    {
+      "ver": "R.E.P.O. 1.17.0",
+      "title": "Телефон",
+      "text": "Сообщения и звонки голосом на любом расстоянии, камера с сохранением фото на ПК, казик на игровые фишки, змейка, заметки и фонарик."
+    },
+    {
+      "ver": "Baldi's Basics Classic 1.1",
+      "title": "Новая игра",
+      "text": "Панель для классического Балди: бессмертие, предметы, тетради, подсветка и решение примеров."
+    },
+    {
+      "ver": "Undertale 1.3",
+      "title": "Сразись с кем угодно",
+      "text": "Вкладка «Сражения»: бой с любым врагом игры в любой момент. Рогатый и Жердяй: больше HP, 4 фазы и по 13 новых атак у каждого."
+    },
+    {
+      "ver": "PEAK, MilitAnt, Baldi",
+      "title": "Жердяй в других играх",
+      "text": "Высокий монстр Жердяй теперь есть в PEAK 1.5.0, MilitAnt 1.7.0, Baldi's Basics Plus 1.3 и Baldi's Basics Classic 1.1. У него 4 фазы и свои удары."
+    },
+    {
+      "ver": "R.E.P.O. 1.16.0",
+      "title": "Передача хоста, комнаты и мебель",
+      "text": "Если хост вышел, хостом становится со-хост, и игра не закрывается. Ещё можно загрузить любой уровень и ставить комнаты и мебель с любых карт."
+    },
+    {
+      "ver": "R.E.P.O. 1.15.0",
+      "title": "Коробка-пряталка и домик",
+      "text": "Надень коробку, и монстры тебя не заметят, пока не побежишь. Домик можно поставить на пол: монстры в него не заходят. Ещё накрученный пинг теперь виден в лобби."
+    },
+    {
+      "ver": "R.E.P.O. 1.14.2",
+      "title": "Накрутка пинга",
+      "text": "Можно поставить себе любой пинг от 0 до 100000. Меняется только число в списке, игра не лагает и не вылетает."
+    },
+    {
+      "ver": "R.E.P.O. 1.14.1",
+      "title": "Исправлена тележка",
+      "text": "Вселение в тележку, когда ты не хост, больше не пишет, что тележек нет."
+    },
+    {
+      "ver": "R.E.P.O. 1.14.0",
+      "title": "Вселиться в тележку без хоста",
+      "text": "Теперь в тележку можно вселиться, даже если ты не хост и у хоста нет мода. Вкладка «Тележка»."
+    },
+    {
+      "ver": "R.E.P.O. 1.13.0",
+      "title": "Жердяй с фазами и Endless Happiness",
+      "text": "У Жердяя 4 фазы, 18 новых ударов и своя музыка. Новый режим Endless Happiness: идёт отсчёт, потом приходит Рогатый, и убить его нельзя, пока не закончится музыка. Рогатый получил ещё 2 удара. Комнаты и стены теперь видно в 3D перед тем, как поставить."
+    },
+    {
+      "ver": "R.E.P.O. 1.12.0",
+      "title": "Комнаты, крыши, стены и двери",
+      "text": "В «Спавн» теперь отдельно ставятся стены, двери и крыши. Ещё можно поставить сразу целую комнату: от каморки до зала, с дверью или просто с проходом."
+    },
+    {
+      "ver": "R.E.P.O. 1.11.0",
+      "title": "Жердяй и маленькие вещи в тележке",
+      "text": "Новое существо: Жердяй, 6,5 метра ростом. Достаёт рукой издалека, топчет и пускает корни из пола. Вещи в тележке сами уменьшаются в 10 раз, а когда достаёшь, снова становятся обычными. В «Спавн», «Стены» теперь есть двери, их можно ставить сразу со стеной вокруг."
+    },
+    {
+      "ver": "R.E.P.O. 1.10.0, PEAK 1.4.0, Baldi 1.2.0, MilitAnt 1.6.0",
+      "title": "Рогатый стал страшнее",
+      "text": "16 новых ударов, по четыре на фазу: большие руки из пола и с потолка хватают и бьют. Он ползает как паук, даже по потолку. В последней фазе меняет облик и на время неуязвим. Новая музыка и сцена после победы."
+    },
+    {
+      "ver": "R.E.P.O. 1.9.3",
+      "title": "Вещи с монстров и стены",
+      "text": "Из убитых монстров падают предметы или лут, баланс можно выбрать: «Мир», «Вещи с монстров». В спавне новый раздел «Стены»: стены из игры и свои, от укрытия до огромной."
+    },
+    {
+      "ver": "R.E.P.O. 1.9.1",
+      "title": "Сохранение катки и радио",
+      "text": "Хост может сохранить уровень как есть и потом вернуть: карта, лут, монстры, предметы, деньги. Панель, «Мир», «Катка». В спавне появилось радио из магазина."
+    },
+    {
+      "ver": "Undertale 1.1",
+      "title": "Своя музыка у Рогатого",
+      "text": "Четыре новых трека, на каждую фазу свой."
+    },
+    {
+      "ver": "R.E.P.O. 1.8.0",
+      "title": "40 шейдеров",
+      "text": "Закат, неон, сакура, арктика, нуар, VHS и другие. Панель, «Вид», «Шейдеры»: нажми на картинку. Есть сила и слои: снег, лепестки, искры."
+    },
+    {
+      "ver": "Undertale 1.0",
+      "title": "Панель для Undertale",
+      "text": "Лечение, предметы, урон, концовки, автопрохождение и Рогатый с четырьмя фазами. Открывается на F9."
+    },
+    {
+      "ver": "Baldi 1.1",
+      "title": "От Рогатого надо убегать",
+      "text": "Бить его больше нельзя. 4 этапа: он злится со временем и от собранных тетрадей. Проигрываешь с пятого удара."
+    },
+    {
+      "ver": "Baldi 1.0",
+      "title": "Новая игра: Baldi's Basics Plus",
+      "text": "Панель с 7 вкладками: предметы, тетради, уровень, персонажи, подсветка и Рогатый."
+    },
+    {
+      "ver": "R.E.P.O. 1.7.6",
+      "title": "Громкость голоса и 10 слотов",
+      "text": "Голос каждого игрока можно сделать громче, до 1000%, или выключить совсем. Дополнительные 10 слотов работают без мода у хоста и выглядят как родные."
+    },
+    {
+      "ver": "PEAK 1.3.0 и R.E.P.O.",
+      "title": "4 фазы Рогатого",
+      "text": "С каждой фазой он быстрее, а в четвёртой бьёт сериями и поднимает кольца рук."
+    },
+    {
+      "ver": "R.E.P.O. 1.7.4",
+      "title": "Модель вверх ногами снова видят все",
+      "text": "«Вверх ногами», «Юла», «Колесо» и остальные модели работают и у гостя, и у хоста. Друзьям мод для этого не нужен."
+    },
+    {
+      "ver": "R.E.P.O. 1.7.3",
+      "title": "Оружие друзей и ещё 10 слотов",
+      "text": "Контур в подсветке теперь у всех игроков. Рядом с игроком видно 3 его слота белыми 3D-моделями. Ещё 10 слотов для вещей: в чужой игре они работают, если у хоста тоже 1.7.3. Игроки в инвентарь берутся цифрами справа 1–9. Голоса слышно на экране загрузки. Анти-падение и защита от толчков работают и в гостях."
+    },
+    {
+      "ver": "Курсоры 2",
+      "title": "Новые курсоры",
+      "text": "У каждой игры своя форма: меч, муравей, гранёная стрелка и фонарик. Такие же стоят в панелях модов. Для Windows их можно скачать отдельно."
+    },
+    {
+      "ver": "R.E.P.O. 1.7.1",
+      "title": "Много вещей и машинки",
+      "text": "Можно надеть до 100 вещей сразу, и друзья с такой же версией мода увидят всё. Скорость машинок в гонке работает и у гостя, если у хоста стоит этот мод и он дал роль."
+    },
+    {
+      "ver": "Content Warning 1.0",
+      "title": "Новая игра: Content Warning",
+      "text": "Панель с 8 вкладками: деньги, дни от 1 до 10 000, предметы, монстры, бессмертие, полёт, скорость, подсветка и 12 видов красивой графики."
+    },
+    {
+      "ver": "R.E.P.O. 1.7.0",
+      "title": "40 видов панели",
+      "text": "Можно выбрать, как выглядит панель: меню слева, справа, сверху, снизу, колонками, стеклянная и другие. Ещё быстрая скорость до 20 раз, защита от пропасти в гонке проигравших и исправленная обводка в подсветке."
+    },
+    {
+      "ver": "PEAK 1.2",
+      "title": "40 видов панели",
+      "text": "Те же 40 видов и исправленная обводка."
+    },
+    {
+      "ver": "R.E.P.O. 1.6.1",
+      "title": "Новая подсветка и голос",
+      "text": "Подсветка меньше нагружает игру. Обводит по форме тела, заливку можно убрать или сделать слабее, у игроков, монстров и вещей свои цвета. Можно отметить, каких игроков и монстров показывать. Снова работает смена голоса: «Команда», вкладка «Голос»."
+    },
+    {
+      "ver": "PEAK 1.1",
+      "title": "Та же подсветка",
+      "text": "Обводка по форме, яркость, цвета и выбор игроков и монстров, как в R.E.P.O."
+    },
+    {
+      "ver": "Backrooms: Escape Together 1.5",
+      "title": "Дыры и саундпад",
+      "text": "На уровне веселья дыры-телепорты подсвечены фиолетовым, к ним можно телепортироваться. Саундпад больше не вырезается из голосового чата: переключатель во вкладке «Мир»."
+    },
+    {
+      "ver": "PEAK 1.0",
+      "title": "Новая игра: PEAK",
+      "text": "Панель с 8 вкладками: бессмертие, стамина, полёт, все предметы по-русски с 3D-моделью, настройка удачи для сундуков, телепорт друзей, переноска на спине, копирование вида, лобби до 20 игроков, подсветка и Рогатый."
+    },
+    {
+      "ver": "R.E.P.O. 1.6.0",
+      "title": "Всё по-русски и 3D-модели",
+      "text": "Вещи, ценности и монстры подписаны по-русски в спавне и в подсветке. Наведи на строчку, и сбоку покажется модель. Новая вкладка «Двери и штуки»: 19 дверей, зеркало, валун и предметы, вырезанные из игры. У вещей появилось свечение, яркость настраивается. Рогатый наклоняется и достаёт тех, кто пригнулся или спрятался под мебелью."
+    },
+    {
+      "ver": "Установщик",
+      "title": "Теперь открывается",
+      "text": "Раньше установщик падал сразу при запуске. Исправлено во всех 8 программах. Если скачивал его раньше, скачай заново."
+    },
+    {
+      "ver": "MilitAnt 1.5",
+      "title": "Логово Рогатого",
+      "text": "Особый уровень с боссом: своя арена, Рогатый в 3 раза больше, 20 000 HP и 4 фазы. Новые способности: огненный дождь, волны по земле, притягивание и буря. Секретные миссии и испытания теперь запускаются сразу."
+    },
+    {
+      "ver": "Backrooms",
+      "title": "Мышка, фон и курсоры",
+      "text": "В обеих панелях Backrooms меню нажимается мышкой, появился новый фон и свой курсор. Ещё можно скачать 4 курсора для Windows."
+    },
+    {
+      "ver": "Escape the Backrooms 1.5",
+      "title": "Вкладка «Приколы»",
+      "text": "Вид от третьего лица, свободная камера, скрытый интерфейс, монстр-питомец, крошечные и огромные монстры, превращение в монстра, дискотека и рулетка случайных событий. Ещё монстры могут тебя не замечать."
+    },
+    {
+      "ver": "1.5.0",
+      "title": "Рогатый и две шапки сразу",
+      "text": "Монстр с 10 000 HP и двумя фазами: только из панели, F9, «Монстры». Убивает игроков и монстров, хватает руками, телепортируется, глушит экран. Своя музыка из 4 слоёв нарастает, когда он рядом. Чтобы его видели друзья, мод нужен и им. Ещё можно надеть несколько вещей одного вида сразу: две шапки, трое очков."
+    },
+    {
+      "ver": "MilitAnt 1.4",
+      "title": "Рогатый",
+      "text": "Запуск любого уровня с 1 по 9, девятый секретный: вкладка «Мир». Монстр с 10 000 HP. Сам не приходит, только если вызвать из панели. «Убить всех» его не берёт. Пока он рядом, вместо музыки игры играет своя, страшная, из 4 слоёв: чем он ближе, тем их больше. Бьёт по земле, телепортируется, пускает чёрный огонь, хватает тебя и глушит экран. С 5 000 HP вторая фаза: урон чуть выше и четыре новые способности: двойники, прыжок, руки из-под земли и тьма. Ещё в панели снова виден курсор, читы работают на испытаниях, бессмертие держит на уровне с боссом-бабочкой."
+    },
+    {
+      "ver": "1.4.0",
+      "title": "Один установщик для всех игр",
+      "text": "Скачай одну программу, выбери игру и нажми «Да»: мод встанет сам. R.E.P.O. можно поставить в Steam, r2modman или Thunderstore, остальные моды только в Steam. Программа выглядит как старый телевизор, а рядом на лавочке сидит монстр."
+    },
+    {
+      "ver": "1.4.0",
+      "title": "Размеры, двери и револьвер",
+      "text": "Размер любого предмета и игрока от 0.1 до 100. Спавн дверей. Подсказка, боевой или холостой патрон в револьвере. Игрока можно нести на голове, спине, попе или груди. Новая подсветка с полоской жизни. Вернулась смена голоса."
+    },
+    {
+      "ver": "1.3.3",
+      "title": "Полёт без багов",
+      "text": "В полёте и ноуклипе снова поворачивается лицо и можно брать предметы. Появилась отдельная версия для r2modman и Thunderstore Mod Manager."
+    },
+    {
+      "ver": "1.3.2",
+      "title": "Красота",
+      "text": "10 новых цветовых фильтров: Закат, Неон, Матрица, Вапорвейв, Кибер, Ультрафиолет, Золото, Лёд, Кровь, Радуга."
+    },
+    {
+      "ver": "1.3.1",
+      "title": "Сила и защита",
+      "text": "«Супер-сила захвата» работает локально (без хоста). «Бессмертие всем» теперь по сети — каждый защищает себя."
+    },
+    {
+      "ver": "1.3.0",
+      "title": "Через хоста",
+      "text": "Кик и следующий уровень теперь идут через хоста (для создателя/админа)."
+    },
+    {
+      "ver": "1.2.9",
+      "title": "Создатель",
+      "text": "Защита создателя от бана: игрок с модом не сможет тебя забанить. Выключение всех горячих клавиш."
+    },
+    {
+      "ver": "1.2.8",
+      "title": "Мир",
+      "text": "Выбор любой карты. Режим темноты и «выключить весь свет»."
+    },
+    {
+      "ver": "1.2.7",
+      "title": "Силуэт",
+      "text": "Стиль ESP «Силуэт» — заливка фигуры сквозь стены."
+    },
+    {
+      "ver": "1.2.6",
+      "title": "Стили ESP",
+      "text": "Выбор стиля ESP: рамка, уголки, заливка, просто."
+    }
+  ]
+};
+/*BAKED_END*/
+
+const ADMIN_PASS = "overlord"; // пароль для админки (можешь поменять это слово в коде)
+
+// ---- загрузка данных (черновик из localStorage или встроенные) ----
+let DATA;
+try { DATA = JSON.parse(localStorage.getItem("overlord_data")) || JSON.parse(JSON.stringify(BAKED)); }
+catch(e){ DATA = JSON.parse(JSON.stringify(BAKED)); }
+// старый черновик в браузере: один раз добавляем в него новые моды и инструкции с сайта
+if(DATA.build!==BAKED.build){
+  DATA.build=BAKED.build; DATA.mods=DATA.mods||[];
+  BAKED.mods.forEach((b,i)=>{
+    const m=DATA.mods.find(x=>x.name===b.name);
+    if(!m) DATA.mods.splice(i,0,JSON.parse(JSON.stringify(b)));
+    else Object.assign(m, JSON.parse(JSON.stringify(b)));
+  });
+}
+
+function stClass(s){ s=(s||"").toLowerCase(); if(s.indexOf("готов")>=0)return"ready"; if(s.indexOf("скоро")>=0)return"soon"; return"wip"; }
+function esc(t){ return (t==null?"":String(t)).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+// **жирный** и `клавиша/файл` в тексте инструкций
+function fmt(t){ return esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/`(.+?)`/g,'<span class="k">$1</span>'); }
+function lines(t){ return String(t||"").split("\n").map(x=>x.trim()).filter(Boolean); }
+function slug(n){ return String(n||"").toLowerCase().replace(/[^a-zа-яё0-9]+/g,"-").replace(/^-|-$/g,""); }
+function hasGuide(m){ return !!(m&&m.guide&&lines(m.guide.steps).length); }
+function mainMod(){ return (DATA.mods||[]).find(m=>m.url&&m.url===DATA.download) || (DATA.mods||[]).find(m=>/overlord/i.test(m.name)); }
+function dlAttrs(url){ return /^https?:/i.test(url) ? ' target="_blank" rel="noopener"' : ' download'; }
+
+// ---- отрисовка сайта из DATA ----
+// ---- счётчики и оценки (бесплатный сервис Abacus, хранит только числа) ----
+const OLDKEY={"OVERLORD_ContentWarning_Setup.exe": "contentwarning_adminpanel", "OVERLORD.exe": "overlord_installer", "OVERLORD_REPO_Setup.exe": "overlord_repo", "OVERLORD_PEAK_Setup.exe": "peak_adminpanel", "OVERLORD_Buckshot_Setup.exe": "buckshot_panel", "OVERLORD_EscapeTheBackrooms_Setup.exe": "escapethebackrooms_panel", "OVERLORD_BackroomsTogether_Setup.exe": "backroomsescapetogether_panel", "OVERLORD_MilitAnt_Setup.exe": "militant_adminpanel", "OVERLORD_Pukey_Setup.exe": "pukey_adminpanel"};
+function statKey(u){ // имя архива без версии: счёт не сбрасывается при обновлении мода
+  const f=String(u||"").split(/[?#]/)[0].split("/").pop(); if(!/\.(zip|exe)$/i.test(f)) return "";
+  if(OLDKEY[f]) return OLDKEY[f]; return f.replace(/\.(zip|exe)$/i,"").replace(/_?v?\d+(\.\d+)+$/,"").replace(/_Setup$/i,"").toLowerCase().replace(/[^a-z0-9_-]/g,"-").slice(0,50);
+}
+const ST=(function(){
+  const API="https://abacus.jasoncameron.dev/", NS="overlord-calm-longma", REAL=(location.hostname==="noarnihsah-cloud.github.io"||location.hostname==="calm-longma-9ce721.netlify.app");
+  const mem={}, get=k=>{ try{ const v=localStorage.getItem("ov_"+k); return v===null?(mem[k]||null):v; }catch(e){ return mem[k]||null; } };
+  const set=(k,v)=>{ mem[k]=String(v); try{ localStorage.setItem("ov_"+k,v); }catch(e){} };
+  let N={}; try{ N=JSON.parse(get("cache")||"{}")||{}; }catch(e){}
+  const save=()=>set("cache",JSON.stringify(N));
+  // сервис разрешает 30 запросов за 10 секунд: идём очередью, не чаще
+  const q=[]; let busy=false; const times=[];
+  const wait=t=>new Promise(r=>setTimeout(r,t));
+  async function run(){
+    if(busy) return; busy=true;
+    while(q.length){
+      const now=Date.now(); while(times.length&&now-times[0]>10500) times.shift();
+      if(times.length>=26){ await wait(10600-(now-times[0])); continue; }
+      const j=q.shift(); times.push(Date.now());
+      try{
+        const a=await fetch(API+j.op+"/"+NS+"/"+j.key,{cache:"no-store"});
+        if(a.status===429&&j.n<4){ j.n++; q.unshift(j); await wait(10500); continue; }
+        if(a.status===404&&j.op==="get"){ j.ok(0); continue; }
+        if(!a.ok) throw 0;
+        j.ok(Number((await a.json()).value)||0);
+      }catch(e){ j.ok(null); }
+    }
+    busy=false;
+  }
+  const call=(op,key,first)=>new Promise(ok=>{ const j={op,key,ok,n:0}; first?q.unshift(j):q.push(j); run(); });
+  const keep=(k,v)=>{ if(v!==null){ N[k]=v; save(); paint(); } return v; };
+  const word=(n,a,b,c)=>{ const x=n%100,y=n%10; return x>10&&x<20?c:y===1?a:y>1&&y<5?b:c; };
+  const num=n=>n.toLocaleString("ru-RU");
+  let online=0; const open={};
+  function paint(){
+    const L=document.getElementById("live"); L.hidden=!(online||N.people);
+    document.getElementById("liveOn").textContent=online?"Сейчас на сайте: "+num(online):"";
+    document.getElementById("liveAll").textContent=N.people?"Всего заходило: "+num(N.people)+" "+word(N.people,"человек","человека","человек"):"";
+    document.querySelectorAll(".mstat").forEach(e=>{
+      const k=e.dataset.k, d=N["dl-"+k], c=N["rn-"+k]||0, sum=N["rs-"+k]||0, my=get("my-"+k);
+      let h=""; if(d!==undefined) h+='<span>Скачали: <b>'+num(d)+'</b></span>';
+      if(c>0) h+='<span>Оценка: <b>'+Math.min(10,Math.max(1,sum/c)).toFixed(1).replace(".",",")+'</b> из 10, '+num(c)+' '+word(c,"голос","голоса","голосов")+'</span>';
+      else if(N["rn-"+k]!==undefined) h+='<span>Оценок пока нет</span>';
+      h+= my ? '<span>Твоя оценка: <b>'+my+'</b></span>' : '<button class="rate" type="button" aria-expanded="'+!!open[k]+'">Оценить</button>'+
+        '<div class="pick"'+(open[k]?"":" hidden")+'>'+[1,2,3,4,5,6,7,8,9,10].map(i=>'<button type="button" data-v="'+i+'" aria-label="Оценка '+i+' из 10">'+i+'</button>').join("")+'<small>10 значит отлично. Изменить оценку потом нельзя.</small></div>';
+      if(e._h!==h){ e.innerHTML=h; e._h=h; }
+    });
+  }
+  // оценка = столько прибавок к сумме + одна к числу голосов; недосланное досылаем при следующем заходе
+  async function flush(){
+    let p={}; try{ p=JSON.parse(get("pend")||"{}")||{}; }catch(e){}
+    for(const k of Object.keys(p)){
+      while(p[k]>0){ const last=p[k]===1; const v=await call("hit",(last?"rn-":"rs-")+k,true); if(v===null) return; p[k]--; if(!p[k]) delete p[k]; set("pend",JSON.stringify(p)); keep((last?"rn-":"rs-")+k,v); if(last) break; }
+    }
+  }
+  function rate(k,v){
+    if(get("my-"+k)) return; set("my-"+k,v); open[k]=false;
+    if(REAL){ let p={}; try{ p=JSON.parse(get("pend")||"{}")||{}; }catch(e){} p[k]=v+1; set("pend",JSON.stringify(p)); flush(); }
+    paint();
+  }
+  async function beat(){
+    if(document.hidden) return;
+    const b=Math.floor(Date.now()/120000);
+    let cur=null;
+    if(REAL&&get("beat")!==String(b)){ set("beat",b); cur=await call("hit","on-"+b,true); } else cur=await call("get","on-"+b);
+    const prev=await call("get","on-"+(b-1));
+    if(cur!==null||prev!==null){ online=Math.max(cur||0,prev||0,1); paint(); }
+  }
+  async function start(){
+    paint();
+    if(REAL&&!get("seen")){ const v=await call("hit","people",true); if(v!==null){ set("seen",1); keep("people",v); } }
+    else call("get","people").then(v=>keep("people",v));
+    beat(); setInterval(beat,60000); document.addEventListener("visibilitychange",beat);
+    if(REAL) flush();
+    const ks=[...new Set((DATA.mods||[]).map(m=>statKey(m.url)).filter(Boolean))];
+    for(const k of ks) call("get","dl-"+k).then(v=>keep("dl-"+k,v));
+    for(const k of ks) for(const t of ["rs-","rn-"]) call("get",t+k).then(v=>{ if(!pending(k)) keep(t+k,v); });
+  }
+  const pending=k=>{ try{ return !!(JSON.parse(get("pend")||"{}")||{})[k]; }catch(e){ return false; } };
+  document.addEventListener("click",e=>{
+    const t=e.target.closest?e.target:null; if(!t) return;
+    const box=t.closest(".mstat");
+    if(box){ const k=box.dataset.k; if(t.closest(".rate")){ open[k]=!open[k]; paint(); } else if(t.dataset.v) rate(k,+t.dataset.v); return; }
+    const a=t.closest("a[href]"), k=a&&statKey(a.getAttribute("href"));
+    if(k&&REAL&&!get("got-"+k)){ set("got-"+k,1); call("hit","dl-"+k,true).then(v=>keep("dl-"+k,v)); }
+  });
+  return {start,paint};
+})();
+function render(){
+  document.getElementById("heroVer").textContent = DATA.version||"";
+  const dl = document.getElementById("dlBtn");
+  if(DATA.download && DATA.download.trim()){
+    dl.href=DATA.download; dl.removeAttribute("data-empty");
+    if(/^https?:/i.test(DATA.download)){ dl.target="_blank"; dl.rel="noopener"; dl.removeAttribute("download"); } else { dl.removeAttribute("target"); dl.setAttribute("download",""); }
+    const mm=mainMod(); dl.dataset.guide=hasGuide(mm)?slug(mm.name):"";
+  }
+  else { dl.href="#"; dl.setAttribute("data-empty","1"); }
+  ["tgBtn","orderTg","supTg"].forEach(id=>{ const e=document.getElementById(id); if(e) e.href=DATA.telegram||"#"; });
+  const sh=document.getElementById("supHandle"); if(sh) sh.textContent=DATA.tgHandle||"";
+  document.getElementById("orderText").textContent = DATA.order||"";
+  document.getElementById("modsGrid").innerHTML = (DATA.mods||[]).map(m=>{
+    const g=hasGuide(m)?esc(slug(m.name)):"";
+    const act = (m.url&&m.url.trim())
+      ? (g?'<a class="how" href="#guide/'+g+'">Инструкция</a>':"")+'<a class="btn btn-red dl" href="'+esc(m.url)+'"'+dlAttrs(m.url)+' data-guide="'+g+'">Скачать</a>'
+      : '<span class="soonhint">Скачать пока нельзя</span>';
+    return '<article class="mod"><div><h3>'+esc(m.name)+'</h3><span class="st '+stClass(m.status)+'">'+esc(m.status)+'</span></div><p>'+esc(m.desc)+'</p><div class="acts">'+act+'</div>'+(statKey(m.url)?'<div class="mstat" data-k="'+statKey(m.url)+'"></div>':"")+'</article>';
+  }).join("");
+  document.getElementById("logList").innerHTML = (DATA.changelog||[]).map(v=>
+    '<div class="v"><span class="num">'+esc(v.ver)+'</span><h3>'+esc(v.title)+'</h3><p>'+esc(v.text)+'</p></div>'
+  ).join("");
+}
+// ---- страница инструкции ----
+let justDownloaded="", backY=0;
+function showGuide(){
+  let s=""; try{ s=decodeURIComponent(location.hash); }catch(e){}
+  const id=s.indexOf("#guide/")===0 ? s.slice(7) : "";
+  const m=id && (DATA.mods||[]).find(x=>slug(x.name)===id && hasGuide(x));
+  const was=document.body.classList.contains("g-on");
+  if(!m){
+    document.body.classList.remove("g-on"); document.title=TITLE;
+    if(was){ const t=s.length>1&&document.getElementById(s.slice(1)); if(t&&t.id!=="mymods") t.scrollIntoView(); else window.scrollTo({top:backY,behavior:"instant"}); }
+    return;
+  }
+  const g=m.guide, go=justDownloaded===id; justDownloaded="";
+  const a='<a href="'+esc(m.url)+'"'+dlAttrs(m.url||"")+'>';
+  const keys=lines(g.keys).map(x=>{ const p=x.split(/\s+[—–-]\s+/); return '<li><b>'+esc(p.shift())+'</b><span>'+esc(p.join(" — "))+'</span></li>'; }).join("");
+  document.getElementById("guideBox").innerHTML=
+    '<a class="g-back" href="#mymods">← Все моды</a>'+
+    '<h1>'+esc(m.name)+': как установить</h1>'+
+    (m.url ? '<div class="g-dl'+(go?" go":"")+'" role="status">'+(go ? '<span><b>Скачивание началось.</b> Пока идёт, посмотри шаги ниже.</span>'+a+'Не началось? Скачать ещё раз</a>' : '<span>Сначала скачай мод.</span>'+a+'Скачать мод</a>')+'</div>' : "")+
+    '<h2>Что делать</h2><ol class="steps2">'+lines(g.steps).map(x=>'<li>'+fmt(x)+'</li>').join("")+'</ol>'+
+    (keys?'<h2>Клавиши</h2><ul class="g-keys">'+keys+'</ul>':"")+
+    (m.manual&&m.manual.url?'<details class="g-man"><summary>Поставить вручную, без программы</summary><p class="g-text"><a href="'+esc(m.manual.url)+'"'+dlAttrs(m.manual.url)+'>Скачать обычный архив</a></p><ol class="steps2">'+lines(m.manual.steps).map(x=>'<li>'+fmt(x)+'</li>').join("")+'</ol></details>':"")+
+    (g.check?'<h2>Панель не открылась?</h2><p class="g-text">'+fmt(g.check)+'</p>':"")+
+    (g.note?'<div class="warnbox"><b>Важно:</b> '+fmt(g.note)+'</div>':"")+
+    '<a class="btn btn-ghost" style="margin-top:28px" href="'+esc(DATA.telegram||"#")+'" target="_blank" rel="noopener">Не получается? Напиши в Telegram</a>';
+  document.body.classList.add("g-on"); document.title=m.name+" — как установить мод";
+  window.scrollTo({top:0,behavior:"instant"});
+}
+const TITLE=document.title;
+// перед скачиванием проверяем, что файл есть на сайте: иначе браузер покажет ошибку, а сайт напишет «началось»
+function dlFail(name){
+  let t=document.getElementById("dlFail");
+  if(!t){ t=document.createElement("div"); t.id="dlFail"; t.setAttribute("role","alert"); document.body.appendChild(t); }
+  t.innerHTML='<div><b>Этого файла сейчас нет на сайте.</b> Ты ничего не сломал: его ещё не загрузили. Попробуй позже или напиши в <a href="'+esc(DATA.telegram||"#")+'" target="_blank" rel="noopener">Telegram</a>.<small>'+esc(name)+'</small></div><button type="button">Понятно</button>';
+  t.querySelector("button").onclick=()=>t.remove();
+}
+window.addEventListener("click",e=>{
+  const h=e.target.closest&&e.target.closest("a[download]");
+  if(!h||!/^https?:$/.test(location.protocol)||h.getAttribute("data-empty")) return;
+  const u=new URL(h.getAttribute("href")||"",location.href);
+  if(u.origin!==location.origin||!/\.(zip|exe)$/i.test(u.pathname)) return;
+  if(h._ok){ h._ok=false; return; }
+  e.preventDefault(); e.stopImmediatePropagation();
+  if(h._wait) return; h._wait=true;
+  const old=document.getElementById("dlFail"); if(old) old.remove();
+  const c=new AbortController(), t=setTimeout(()=>c.abort(),3000);
+  fetch(u.href,{method:"HEAD",cache:"no-store",signal:c.signal}).then(r=>r.status!==404&&r.status!==410,()=>true).then(ok=>{
+    clearTimeout(t); h._wait=false;
+    if(ok){ h._ok=true; h.click(); } else dlFail(u.pathname.split("/").pop());
+  });
+},true);
+// нажали «Скачать»: файл качается, а страница сама переходит на инструкцию этой игры
+document.addEventListener("click",e=>{
+  const h=e.target.closest&&e.target.closest('a[href^="#guide/"],a[data-guide]');
+  if(!h) return;
+  if(!document.body.classList.contains("g-on")) backY=window.scrollY;
+  const id=h.dataset.guide; if(!id||h.getAttribute("data-empty")) return;
+  justDownloaded=id;
+  setTimeout(()=>{ location.hash="guide/"+id; },350);
+});
+window.addEventListener("hashchange",showGuide);
+render(); showGuide(); ST.start();
+
+document.getElementById("dlBtn").addEventListener("click",function(e){
+  if(this.getAttribute("data-empty")){ e.preventDefault(); alert("Ссылка на скачивание пока не добавлена. Владелец вставит её в админке."); }
+});
+
+// ================= ЖИВОЕ ДЕМО =================
+(function(){
+  // t: переключатель, r: ползунок, a: кнопка
+  const G=[
+   {n:"R.E.P.O.",s:"OVERLORD",c:"#ff4452",k:"F9",who:["Монстр 9 м","Монстр 5 м"],tabs:[
+     ["Я",[["t","Бессмертие","",1],["t","Полёт"],["t","Сквозь стены"],["t","Бесконечная выносливость"],["r","Скорость",3],["a","Бесконечные деньги"]]],
+     ["Подсветка",[["t","Подсветка","esp",1],["t","Указатель на выход","exit",1],["t","Рентген"],["t","Миникарта"],["t","Без тумана"]]],
+     ["Монстры",[["a","Вызвать Рогатого",1],["a","Вызвать монстра"],["t","Заморозить всех"],["t","Умирают с одного удара"],["t","Убийство взглядом"]]],
+     ["Мир",[["a","Открыть редактор карты"],["a","Выбрать карту"],["t","Авто-фарм до квоты"],["t","Магнит лута"]]],
+     ["Фан",[["t","Две шапки сразу","",1],["r","Размер игрока",1],["a","Пол это лава"],["a","Король горы"],["t","Дискотека"],["a","Гонка"]]]]},
+   {n:"PEAK",s:"1.2",c:"#ff8a4c",k:"F9",who:["Зомби-грибник 9 м","Скаутмастер 5 м"],tabs:[
+     ["Я",[["t","Бессмертие","F5",1],["t","Бесконечная стамина","",1],["t","Вторая стамина"],["t","Полёт","F6"],["t","Сквозь стены","F7"],["r","Скорость",2]]],
+     ["Игроки",[["a","Все ко мне",1],["a","Вылечить всех"],["a","Посадить на спину"],["a","Скопировать вид"],["r","Игроков в лобби",10]]],
+     ["Предметы",[["a","Дать мне в руки",1],["a","Дать всем игрокам"],["a","Волшебный боб"],["a","Динамит"],["a","Бинг-Бонг"]]],
+     ["Удача",[["t","Из сундуков падает одно и то же","",1],["r","Шанс на крутую вещь",6],["a","Открыть все сундуки рядом"]]],
+     ["Подсветка",[["t","Подсветка","esp",1],["t","Предметы"],["t","Сундуки"],["r","Яркость",3]]]]},
+   {n:"Content Warning",s:"1.0",c:"#ffd23d",k:"F9",who:["Зомби 9 м","Паук 5 м"],tabs:[
+     ["Я",[["t","Бессмертие","F5",1],["t","Бесконечный кислород","",1],["t","Бесконечная стамина"],["t","Полёт","F6"],["t","Сквозь стены","F7"],["r","Скорость",3]]],
+     ["Предметы",[["a","Дать мне в руки",1],["a","Дать всем игрокам"],["a","Камера"],["a","Дефибриллятор"],["a","Спасательный крюк"]]],
+     ["Монстры",[["a","Зомби"],["a","Паук"],["a","Робопёс"],["t","Заморозить монстров"],["a","Убрать всех"]]],
+     ["Дни",[["a","Добавить деньги",1],["a","Пройти 1 день"],["r","Какой день поставить",10],["a","Пройти все дни"]]],
+     ["Подсветка",[["t","Подсветка","esp",1],["t","Контур по форме","",1],["t","Предметы"],["r","Яркость",3]]],
+     ["Графика",[["a","Сочная",1],["a","Кино"],["a","Неон"],["a","Ужас"],["r","Свечение",5]]]]},
+   {n:"Buckshot Roulette",s:"1.1",c:"#ff6a3d",k:"Insert",who:["Дилер 2 м","Дилер 2 м"],tabs:[
+     ["Патроны",[["t","Показывать патрон на экране","F2",1],["t","Бесконечные патроны","F6"],["a","Поменять патрон"],["a","Все боевые"],["a","Все холостые"]]],
+     ["Жизни",[["t","Бессмертие","F5",1],["t","Наручники не держат"],["t","Мой выстрел убивает сразу"],["a","Полное здоровье"]]],
+     ["Предметы",[["a","Лупа"],["a","Пила"],["a","Пиво"],["a","Адреналин"],["t","Бесконечные предметы"]]],
+     ["Дилер",[["t","Всегда мой ход"],["t","Дилер стреляет в себя"],["a","Выиграть раунд",1]]]]},
+   {n:"Escape the Backrooms",s:"1.7",c:"#f5c542",k:"Insert",who:["Бактерия 9 м","Смайлер 5 м"],tabs:[
+     ["Игрок",[["t","Бессмертие","F5",1],["t","Бесконечный рассудок","F4"],["t","Бесконечная стамина",""],["r","Скорость",4],["t","Полёт","F6"],["t","Сквозь стены","F7"]]],
+     ["Подсветка",[["t","Подсветка","esp",1],["t","Указатель на выход","exit",1],["t","Радар"],["t","Двери"],["t","Еда и вещи"]]],
+     ["Уровень",[["a","Пройти уровень",1],["a","Телепорт к выходу"],["a","Поставить метку"],["a","Вернуться к метке"]]],
+     ["Мини-игры",[["t","Решать самому, когда подхожу","",1],["t","Показывать коды на экране","",1],["a","Решить все на уровне"],["a","Открыть запертые двери"]]],
+     ["Монстры",[["a","Удалить ближайшего"],["a","Удалить всех"],["t","Заморозить всех"],["t","Монстры тебя не замечают"]]],
+     ["Приколы",[["t","Вид от третьего лица"],["t","Свободная камера"],["t","Монстр-питомец"],["t","Дискотека"],["t","Рулетка событий"]]]]},
+   {n:"Escape Together",s:"1.5",c:"#5fe3c0",k:"Insert",who:["Безликий 9 м","Тусовщик 5 м"],tabs:[
+     ["Игрок",[["t","Бессмертие","F5",1],["t","Бесконечная стамина",""],["r","Скорость",3],["r","Высота прыжка",2],["t","Полёт","F6"],["t","Телепорт колёсиком мыши","",1]]],
+     ["Подсветка",[["t","Подсветка","esp",1],["t","Указатель на выход","exit",1],["t","Игроки","",1],["t","Радар"]]],
+     ["Головоломки",[["t","Решать самому, когда подхожу","",1],["t","Показывать коды и ответы","",1],["a","Решить ближайшую",1]]],
+     ["Предметы",[["a","Предохранитель"],["a","Болторез"],["a","Миндальная вода"],["a","Ключ-карта"],["a","Резиновая утка"]]],
+     ["Монстры",[["t","Монстры тебя не замечают"],["t","Заморозить всех"],["a","Удалить всех"]]]]},
+   {n:"MilitAnt",s:"Admin Panel",c:"#ff9f43",k:"Insert",who:["Враг 9 м","Враг 5 м"],tabs:[
+     ["Игрок",[["t","Бессмертие","",1],["t","Полёт","F"],["t","Бесконечные прыжки","J"],["a","Полное здоровье"]]],
+     ["Подсветка",[["t","Подсветка врагов","esp",1],["t","Здоровье врагов"],["t","Расстояние"]]],
+     ["Бой",[["t","Смерть с одного удара"],["a","Убить всех врагов"],["a","Вызвать Рогатого",1]]],
+     ["Мир",[["a","Бой с боссом Рогатым",1],["a","Уровень 1"],["a","Уровень 5"],["a","Уровень 9 (секретный)",1],["t","Хоррор-режим"]]],
+     ["Испытания",[["a","Орда"],["a","Одно касание"],["a","Тьма"],["a","Последний рубеж"]]]]},
+   {n:"Pukey Goddess",s:"2.0",c:"#ff6fb5",k:"F1",who:["",""],tabs:[
+     ["Игрок",[["t","Бессмертие","F6",1],["a","Протрезветь",1],["a","+1 свеча"],["a","+100 монет"]]],
+     ["Рюмки",[["t","Крепость прямо на рюмках","F2",1],["t","Список рюмок сбоку","",1]]],
+     ["Игра",[["a","Открыть все напитки"],["a","Сохранить игру"]]]]}
+  ];
+  const el=id=>document.getElementById(id), st=el("stage"), S=G.map(()=>({tab:0,v:{}}));
+  let cur=0,timer;
+  G.forEach((g,i)=>g.tabs.forEach(t=>t[1].forEach(x=>{ S[i].v[x[1]] = x[0]==="t" ? !!x[3] : x[0]==="r" ? x[2] : 0; })));
+  function say(t){ const s=el("pSay"); s.textContent=t; s.classList.add("on"); clearTimeout(timer); timer=setTimeout(()=>s.classList.remove("on"),1800); }
+  function flag(k){ return G[cur].tabs.some(t=>t[1].some(x=>x[2]===k&&S[cur].v[x[1]])); }
+  function scene(){
+    const g=G[cur];
+    st.classList.toggle("esp",flag("esp")&&!!g.who[0]); st.classList.toggle("exit-on",flag("exit"));
+    el("mA").textContent=g.who[0]; el("mB").textContent=g.who[1];
+    const on=[]; g.tabs.forEach(t=>t[1].forEach(x=>{ if(x[0]==="t"&&S[cur].v[x[1]]&&on.length<4) on.push(x[1]); }));
+    el("pHud").innerHTML=on.map(x=>"<li>"+x+"</li>").join("");
+  }
+  function main(){
+    const g=G[cur], t=g.tabs[S[cur].tab];
+    el("pMain").innerHTML="<h3>"+t[0]+"</h3>"+t[1].map((x,i)=>{
+      const v=S[cur].v[x[1]];
+      if(x[0]==="t") return '<button class="prow" role="switch" aria-checked="'+v+'" data-i="'+i+'"><span>'+x[1]+'</span>'+(x[2]&&x[2]!=="esp"&&x[2]!=="exit"?"<kbd>"+x[2]+"</kbd>":"")+'<span class="tg"></span></button>';
+      if(x[0]==="r") return '<label class="prow"><span>'+x[1]+'</span><input type="range" min="1" max="10" value="'+v+'" data-i="'+i+'"><output>x'+v+'</output></label>';
+      return '<button class="prow'+(x[2]?" main":"")+'" data-i="'+i+'"><span>'+x[1]+'</span></button>';
+    }).join("");
+  }
+  function pick(i){
+    cur=i; const g=G[i]; st.style.setProperty("--a",g.c);
+    el("games").innerHTML=G.map((x,k)=>'<button aria-pressed="'+(k===i)+'" style="--a:'+x.c+'" data-g="'+k+'">'+x.n+'</button>').join("");
+    side(); main(); scene();
+  }
+  function side(){
+    const g=G[cur];
+    el("pTabs").innerHTML='<div class="pname">'+g.n.replace("Escape the Backrooms","Backrooms").replace("Escape Together","Backrooms")+'<small>'+(g.n==="Escape the Backrooms"?"Escape the, ":g.n==="Escape Together"?"Together, ":"")+g.s+'</small></div>'+
+      g.tabs.map((t,k)=>'<button role="tab" aria-selected="'+(k===S[cur].tab)+'" data-t="'+k+'">'+t[0]+'</button>').join("");
+  }
+  el("games").addEventListener("click",e=>{ const b=e.target.closest("[data-g]"); if(b){ pick(+b.dataset.g); el("games").querySelector('[data-g="'+cur+'"]').focus({preventScroll:true}); } });
+  el("pTabs").addEventListener("click",e=>{ const b=e.target.closest("[data-t]"); if(!b) return; S[cur].tab=+b.dataset.t; el("pTabs").querySelectorAll("[data-t]").forEach(x=>x.setAttribute("aria-selected",x===b)); main(); });
+  el("pMain").addEventListener("click",e=>{
+    const b=e.target.closest("button[data-i]"); if(!b) return;
+    const x=G[cur].tabs[S[cur].tab][1][+b.dataset.i];
+    if(x[0]==="t"){ const v=S[cur].v[x[1]]=!S[cur].v[x[1]]; b.setAttribute("aria-checked",v); say(x[1]+": "+(v?"вкл":"выкл")); scene(); }
+    else say(x[1]);
+  });
+  el("pMain").addEventListener("input",e=>{ const x=G[cur].tabs[S[cur].tab][1][+e.target.dataset.i]; S[cur].v[x[1]]=+e.target.value; e.target.nextElementSibling.textContent="x"+e.target.value; });
+  pick(0);
+  el("logMore").onclick=()=>{ el("logList").classList.add("all"); el("logMore").remove(); };
+
+  // панель выпрямляется, когда до неё докручивают
+  const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  function tilt(){ const r=st.parentElement.getBoundingClientRect(); const k=Math.max(0,Math.min(1,(r.top-innerHeight*.3)/(innerHeight*.6))); st.style.setProperty("--tilt",(calm?0:k*16).toFixed(2)+"deg"); }
+  addEventListener("scroll",tilt,{passive:true}); addEventListener("resize",tilt); tilt();
+
+  // линии на фоне: расступаются вокруг мыши
+  const c=el("waves"), x=c.getContext("2d"), hero=el("top"); let W=0,H=0,mx=-1e4,my=-1e4,tx=mx,ty=my,seen=true,raf=0;
+  function size(){ const d=Math.min(2,devicePixelRatio||1); W=hero.clientWidth; H=Math.min(hero.clientHeight,1000); c.style.height=H+"px"; c.width=W*d; c.height=H*d; x.setTransform(d,0,0,d,0,0); draw(calm?0:performance.now()); }
+  function draw(t){
+    x.clearRect(0,0,W,H); mx+=(tx-mx)*.08; my+=(ty-my)*.08;
+    const n=15, gap=H/(n-3);
+    for(let i=0;i<n;i++){
+      const y0=(i-1)*gap; x.beginPath();
+      for(let px=-20;px<=W+20;px+=18){
+        let y=y0+Math.sin(px*.0031+i*.42+t*.00012)*42+Math.sin(px*.0073-i*.3+t*.00009)*15;
+        const dx=px-mx, dy=y-my, d=dx*dx+dy*dy; y+=(dy<0?-1:1)*46*Math.exp(-d/26000);
+        px<0?x.moveTo(px,y):x.lineTo(px,y);
+      }
+      const f=Math.min(1,(1-y0/H)*1.5);
+      x.strokeStyle="rgba(255,68,82,"+(Math.max(0,f)*(i%4===1?.34:.15)*(W<640?.6:1)).toFixed(3)+")"; x.lineWidth=i%4===1?1.5:1; x.stroke();
+    }
+  }
+  function loop(t){ raf=0; if(!seen||document.hidden||document.body.classList.contains("g-on")) return; draw(t); raf=requestAnimationFrame(loop); }
+  const go=()=>{ if(!calm&&!raf) raf=requestAnimationFrame(loop); };
+  hero.addEventListener("pointermove",e=>{ const r=hero.getBoundingClientRect(); if(mx<-9e3){mx=e.clientX;my=e.clientY-r.top;} tx=e.clientX; ty=e.clientY-r.top; });
+  new IntersectionObserver(e=>{ seen=e[0].isIntersecting; go(); }).observe(hero);
+  document.addEventListener("visibilitychange",go); addEventListener("hashchange",()=>setTimeout(go,50)); addEventListener("resize",size);
+  size(); go();
+})();
+
+// ================= АДМИНКА =================
+const $=id=>document.getElementById(id);
+function openAdmin(){ fillAdmin(); $("admMask").classList.add("on"); }
+function closeAdmin(){ $("admMask").classList.remove("on"); }
+
+$("gear").addEventListener("click",askPass);
+let clicks=0,ct;
+$("logo").addEventListener("click",()=>{ clicks++; clearTimeout(ct); ct=setTimeout(()=>clicks=0,900); if(clicks>=5){clicks=0;askPass();} });
+function askPass(){ const p=prompt("Пароль администратора:"); if(p===null)return; if(p===ADMIN_PASS)openAdmin(); else alert("Неверный пароль."); }
+
+function fillAdmin(){
+  $("aVer").value=DATA.version||""; $("aDl").value=DATA.download||"";
+  $("aTg").value=DATA.telegram||""; $("aTgh").value=DATA.tgHandle||"";
+  $("aOrder").value=DATA.order||"";
+  $("aLog").innerHTML=""; (DATA.changelog||[]).forEach(v=>addLogRow(v));
+  $("aMods").innerHTML=""; (DATA.mods||[]).forEach(m=>addModRow(m));
+}
+function addLogRow(v){ v=v||{ver:"",title:"",text:""};
+  const d=document.createElement("div"); d.className="item";
+  d.innerHTML='<button class="del">Удалить</button>'+
+    '<div class="row2"><div><label>Версия</label><input class="lv" value="'+esc(v.ver)+'"></div>'+
+    '<div><label>Заголовок</label><input class="lt" value="'+esc(v.title)+'"></div></div>'+
+    '<label>Описание</label><textarea class="lx">'+esc(v.text)+'</textarea>';
+  d.querySelector(".del").onclick=()=>d.remove();
+  $("aLog").appendChild(d);
+}
+function addModRow(m){ m=m||{name:"",desc:"",status:"В разработке",url:""};
+  const d=document.createElement("div"); d.className="item";
+  d.innerHTML='<button class="del">Удалить</button>'+
+    '<div class="row2"><div><label>Название (игра)</label><input class="mn" value="'+esc(m.name)+'"></div>'+
+    '<div><label>Статус (Готов / В разработке / Скоро)</label><input class="ms" value="'+esc(m.status)+'"></div></div>'+
+    '<label>Описание</label><textarea class="md">'+esc(m.desc)+'</textarea>'+
+    '<label>Ссылка на скачивание (вставь, когда мод готов — появится кнопка «Скачать»)</label><input class="mu" value="'+esc(m.url)+'" placeholder="https://...">'+
+    '<label>Инструкция: шаги, каждый с новой строки (**жирный**, `файл или клавиша`)</label><textarea class="gs" style="min-height:130px">'+esc((m.guide||{}).steps)+'</textarea>'+
+    '<label>Клавиши, каждая с новой строки: F5 — бессмертие</label><textarea class="gk">'+esc((m.guide||{}).keys)+'</textarea>'+
+    '<label>Панель не открылась? Что проверить</label><textarea class="gc">'+esc((m.guide||{}).check)+'</textarea>'+
+    '<label>Важно</label><textarea class="gn">'+esc((m.guide||{}).note)+'</textarea>';
+  d.querySelector(".del").onclick=()=>d.remove();
+  $("aMods").appendChild(d);
+}
+$("aLogAdd").onclick=()=>addLogRow();
+$("aModsAdd").onclick=()=>addModRow();
+
+function collect(){
+  const log=[...$("aLog").querySelectorAll(".item")].map(it=>({
+    ver:it.querySelector(".lv").value, title:it.querySelector(".lt").value, text:it.querySelector(".lx").value
+  }));
+  const old=n=>(DATA.mods||[]).find(x=>x.name===n)||{};
+  const mods=[...$("aMods").querySelectorAll(".item")].map(it=>({
+    name:it.querySelector(".mn").value, status:it.querySelector(".ms").value,
+    desc:it.querySelector(".md").value, url:it.querySelector(".mu").value,
+    guide:{steps:it.querySelector(".gs").value, keys:it.querySelector(".gk").value, check:it.querySelector(".gc").value, note:it.querySelector(".gn").value},
+    manual:old(it.querySelector(".mn").value).manual
+  }));
+  return {
+    build:BAKED.build, version:$("aVer").value, download:$("aDl").value,
+    telegram:$("aTg").value, tgHandle:$("aTgh").value,
+    order:$("aOrder").value, mods:mods, changelog:log
+  };
+}
+$("aSave").onclick=()=>{
+  DATA=collect(); localStorage.setItem("overlord_data",JSON.stringify(DATA));
+  render(); showGuide(); alert("Сохранено! Это ты видишь у себя. Чтобы увидели все — нажми «Скачать index.html» положи его в папку OVERLORD_site и залей всю папку на Netlify.");
+};
+$("aClose").onclick=closeAdmin;
+$("aReset").onclick=()=>{ if(confirm("Убрать твой черновик и вернуть то, что сейчас опубликовано?")){ localStorage.removeItem("overlord_data"); location.reload(); } };
+
+$("aExport").onclick=async ()=>{
+  DATA=collect(); localStorage.setItem("overlord_data",JSON.stringify(DATA));
+  const json="/*BAKED_START*/\nconst BAKED = "+JSON.stringify(DATA,null,2)+";\n/*BAKED_END*/";
+  let src="";
+  try{ const r=await fetch(location.href,{cache:"no-store"}); src=await r.text(); }
+  catch(e){ src="<!DOCTYPE html>\n"+document.documentElement.outerHTML; }
+  const out=src.replace(/\/\*BAKED_START\*\/[\s\S]*?\/\*BAKED_END\*\//, json);
+  const blob=new Blob([out],{type:"text/html"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="index.html"; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  alert("Файл index.html скачан. Теперь замени им файл в папке OVERLORD_site и перетащи на Netlify всю папку. Сайт обновится для всех.");
+};
+</script>
+<script>
+{ const v=document.getElementById("demoV");
+  if(v&&"IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches)
+    new IntersectionObserver(e=>{ if(e[0].isIntersecting) v.play().catch(()=>{}); else v.pause(); },{threshold:.4}).observe(v); }
+</script>
+</body>
+</html>

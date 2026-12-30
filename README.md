@@ -1,2 +1,3 @@
-# overlord
-OVERLORD: админ-панели для игр
+# OVERLORD
+
+Админ-панели для игр. Сайт: https://noarnihsah-cloud.github.io/overlord/
