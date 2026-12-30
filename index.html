@@ -1171,14 +1171,14 @@ const ST=(function(){
   let N={}; try{ N=JSON.parse(get("cache")||"{}")||{}; }catch(e){}
   const save=()=>set("cache",JSON.stringify(N));
   // сервис разрешает 30 запросов за 10 секунд: идём очередью, не чаще
-  const q=[]; let busy=false; const times=[];
+  const q=[]; let busy=false; let times=[]; try{ times=(JSON.parse(get("times")||"[]")||[]).filter(t=>t<=Date.now()&&Date.now()-t<10500); }catch(e){}   // счёт запросов переживает обновление страницы
   const wait=t=>new Promise(r=>setTimeout(r,t));
   async function run(){
     if(busy) return; busy=true;
     while(q.length){
       const now=Date.now(); while(times.length&&now-times[0]>10500) times.shift();
       if(times.length>=26){ await wait(10600-(now-times[0])); continue; }
-      const j=q.shift(); times.push(Date.now());
+      const j=q.shift(); times.push(Date.now()); set("times",JSON.stringify(times));
       try{
         const a=await fetch(API+j.op+"/"+NS+"/"+j.key,{cache:"no-store"});
         if(a.status===429&&j.n<4){ j.n++; q.unshift(j); await wait(10500); continue; }
@@ -1193,7 +1193,8 @@ const ST=(function(){
   const keep=(k,v)=>{ if(v!==null){ N[k]=v; save(); paint(); } return v; };
   const word=(n,a,b,c)=>{ const x=n%100,y=n%10; return x>10&&x<20?c:y===1?a:y>1&&y<5?b:c; };
   const num=n=>n.toLocaleString("ru-RU");
-  let online=0; const open={};
+  // последнее известное число показываем сразу. Ты сам уже на сайте, поэтому меньше одного не бывает
+  let online=REAL?1:0; const open={}; try{ const o=JSON.parse(get("onl")||"null"); if(o&&Date.now()-o.t<300000) online=Math.max(online,o.n); }catch(e){}
   function paint(){
     const L=document.getElementById("live"); L.hidden=!(online||N.people);
     document.getElementById("liveOn").textContent=online?"Сейчас на сайте: "+num(online):"";
@@ -1224,9 +1225,9 @@ const ST=(function(){
     if(document.hidden) return;
     const b=Math.floor(Date.now()/120000);
     let cur=null;
-    if(REAL&&get("beat")!==String(b)){ set("beat",b); cur=await call("hit","on-"+b,true); } else cur=await call("get","on-"+b);
-    const prev=await call("get","on-"+(b-1));
-    if(cur!==null||prev!==null){ online=Math.max(cur||0,prev||0,1); paint(); }
+    if(REAL&&get("beat")!==String(b)){ set("beat",b); cur=await call("hit","on-"+b,true); } else cur=await call("get","on-"+b,true);
+    const prev=await call("get","on-"+(b-1),true);
+    if(cur!==null||prev!==null){ online=Math.max(cur||0,prev||0,1); set("onl",JSON.stringify({n:online,t:Date.now()})); paint(); }
   }
   async function start(){
     paint();
@@ -1235,6 +1236,8 @@ const ST=(function(){
     beat(); setInterval(beat,60000); document.addEventListener("visibilitychange",beat);
     if(REAL) flush();
     const ks=[...new Set((DATA.mods||[]).map(m=>statKey(m.url)).filter(Boolean))];
+    if(ks.every(k=>N["dl-"+k]!==undefined&&N["rn-"+k]!==undefined)&&Date.now()-Number(get("full")||0)<180000) return;   // скачивания и оценки свежие, не спрашиваем заново
+    set("full",Date.now());
     for(const k of ks) call("get","dl-"+k).then(v=>keep("dl-"+k,v));
     for(const k of ks) for(const t of ["rs-","rn-"]) call("get",t+k).then(v=>{ if(!pending(k)) keep(t+k,v); });
   }
