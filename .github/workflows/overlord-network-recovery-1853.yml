@@ -1,0 +1,29 @@
+name: Build OVERLORD R.E.P.O. 1.85.3
+on:
+  push:
+    branches: [build/network-recovery-1.85.3]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify and build release on unchanged stable base
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=2ea2e3e5cdfabddc1b725b525bfb0730df6cdeae
+          test "$(git rev-parse origin/main)" = "$base"
+          work="$(mktemp -d)"
+          cp -R release-tools/network-recovery-1.85.3/. "$work/"
+          git checkout --detach "$base"
+          python "$work/publish_build.py" "$PWD" "$work/NetFixCore.dll"
+          git add -- index.html update.txt downloads/OVERLORD_REPO_1.85.3.zip downloads/OVERLORD_REPO_Setup_1.85.3.exe
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "OVERLORD R.E.P.O. 1.85.3: network recovery and installer updates"
+          git push origin HEAD:refs/heads/release/network-recovery-1.85.3
