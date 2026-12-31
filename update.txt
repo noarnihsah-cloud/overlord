@@ -20,4 +20,3 @@ setup-etb|2612310045|downloads/OVERLORD_EscapeTheBackrooms_Setup.exe|3eb2fa2ecf8
 setup-bet|2612310045|downloads/OVERLORD_BackroomsTogether_Setup.exe|5c8f16c6b35746226b75a0e5256b91c01efa479773b037776251c844bd54fb56|6704640|-|
 setup-militant|2612310045|downloads/OVERLORD_MilitAnt_Setup.exe|63a39bfa5fe6ce549181ad8a2dc93375ad97d379cdb94c8aa1a436652f77cc30|10252288|-|
 setup-pukey|2612310045|downloads/OVERLORD_Pukey_Setup.exe|77b17a843c49361fcc3bdc32c8c6949103ecb19bcb286e195dff7dcf36aa45ce|6518784|-|
-repo-angish-beta|1.85.2|downloads/OVERLORD_REPO_1.85.2_ANGISH_2D.zip|525cc0771888ea11140ef5da2692f68c73fe7e2ee5aefa9e32d1f1d9f60b4464|972955|BepInEx/plugins/OVERLORD/|
