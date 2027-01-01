@@ -64,6 +64,7 @@
   <div class="navlinks">
     <a href="#mymods">Моды</a>
     <a href="#install">Установка</a>
+    <a href="#manual">Вручную</a>
     <a href="#features">Функции</a>
     <a href="#changelog">Обновления</a>
     <a href="#order">На заказ</a>
@@ -184,7 +185,7 @@
   .mod .st{display:inline-block;margin-top:9px;font-size:15px;font-weight:500}
   .st.ready{color:var(--green)} .st.wip{color:var(--gold)} .st.soon{color:var(--dim)}
   .mod p{color:var(--dim)}
-  .mod .acts{display:flex;gap:20px;align-items:center;justify-content:flex-end}
+  .mod .acts{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:flex-end}
   .mod .dl{min-height:46px;padding:0 24px;font-size:16px}
   .mod .how{padding:10px 0;font-weight:500;color:var(--dim);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:5px}
   .mod .how:hover{color:var(--txt);text-decoration-color:var(--red)}
@@ -243,7 +244,7 @@
       <details>
         <summary>R.E.P.O. через r2modman или Thunderstore</summary>
         <ol class="steps2">
-          <li><a href="downloads/OVERLORD_r2modman_Thunderstore_1.85.0.zip" download style="color:var(--red);text-decoration:underline">Скачай версию для менеджеров модов</a>. Распаковывать её не нужно.</li>
+          <li><a href="downloads/OVERLORD_r2modman_Thunderstore_1.89.0.zip" download style="color:var(--red);text-decoration:underline">Скачай версию для менеджеров модов</a>. Распаковывать её не нужно.</li>
           <li>Открой r2modman или Thunderstore Mod Manager и выбери R.E.P.O.</li>
           <li>Во вкладке Online поставь BepInExPack.</li>
           <li>Нажми Settings, затем Import local mod, и выбери скачанный zip.</li>
@@ -254,6 +255,12 @@
     </div>
   </div>
 </div></section>
+<section class="sec" id="manual"><div class="wrap">
+  <h2 class="big">Скачать самому, без установщика</h2>
+  <p class="lead">Обычный архив с модом. Распакуй его, открой папку внутри и скопируй всё в папку игры, рядом с её exe. В Steam: правой кнопкой по игре, «Управление», «Просмотреть локальные файлы».</p>
+  <ul id="handList"></ul>
+</div></section>
+
 
 <!-- ============ FEATURES ============ -->
 <style>
@@ -395,8 +402,8 @@ window.__dt={S,draw,heroes};})();</script></section>
 
 <!-- ============ OLD ============ -->
 <style>
-  #oldList{list-style:none;margin:32px 0 0;padding:0;max-width:840px}
-  #oldList li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:16px 0;border-top:1px solid var(--line)}
+  #oldList,#handList{list-style:none;margin:32px 0 0;padding:0;max-width:840px}
+  #oldList li,#handList li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:16px 0;border-top:1px solid var(--line)}
 </style>
 <section class="sec" id="old"><div class="wrap">
   <h2 class="big">Старые версии</h2>
@@ -541,8 +548,8 @@ window.__dt={S,draw,heroes};})();</script></section>
 <script>
 /*BAKED_START*/
 const BAKED = {
-  "build": "2026-12-31-network-recovery-1853b",
-  "version": "1.85.3",
+  "build": "2027-01-01-1.89.0",
+  "version": "1.89.0",
   "download": "downloads/OVERLORD.exe",
   "telegram": "https://t.me/No_arniHSAH",
   "tgHandle": "@No_arniHSAH",
@@ -562,25 +569,25 @@ const BAKED = {
     },
     {
       "name": "R.E.P.O. — OVERLORD",
-      "desc": "Главная панель: подсветка, спавн, размеры, двери, смена голоса, редактор карты и ещё 80 функций. Новое: все вещи и монстры по-русски, 3D-модель перед спавном, 19 дверей и вырезанные из игры предметы, новая подсветка: обводка по форме тела, свои цвета, выбор игроков и монстров. Оружие игроков белыми 3D-моделями, ещё 10 слотов, 40 видов панели, защита от пропасти в гонке. 49 шейдеров с картинками, 9 из них в духе майнкрафта. Телефон со звонками, играми и настоящим браузером: Google, YouTube, переводчик и любые сайты. Своё место в лобби и лицо крупно. Новый босс Lord. Выдача денег. Коробки с 20 скинами. Карманное измерение. Сохранение катки прямо посреди уровня и радио из магазина. Вещи из убитых монстров с настройкой баланса. Стены, мостики и горки. Версия 1.85.3: тестовое восстановление сети при тайм-ауте.",
+      "desc": "Главная панель: подсветка, спавн, размеры, двери, смена голоса, редактор карты и ещё 80 функций. Новое: все вещи и монстры по-русски, 3D-модель перед спавном, 19 дверей и вырезанные из игры предметы, новая подсветка: обводка по форме тела, свои цвета, выбор игроков и монстров. Оружие игроков белыми 3D-моделями, ещё 10 слотов, 40 видов панели, защита от пропасти в гонке. 49 шейдеров с картинками, 9 из них в духе майнкрафта. Телефон со звонками, играми и настоящим браузером: Google, YouTube, переводчик и любые сайты. Своё место в лобби и лицо крупно. Новый босс Lord. Выдача денег. Коробки с 20 скинами. Карманное измерение. Сохранение катки прямо посреди уровня и радио из магазина. Вещи из убитых монстров с настройкой баланса. Стены, мостики и горки.",
       "status": "Готов",
-      "url": "downloads/OVERLORD_REPO_Setup_1.85.3.exe",
+      "url": "downloads/OVERLORD_REPO_Setup.exe",
       "guide": {
-        "steps": "Закрой игру, если она запущена.\nСкачается сразу программа. Открой `OVERLORD_REPO_Setup_1.85.3.exe`. Если браузер спросит, оставить ли файл, нажми **«Сохранить»** или **«Оставить»**.\nЕсли Windows покажет синее окно **«Система Windows защитила ваш компьютер»**, нажми **«Подробнее»**, потом **«Выполнить в любом случае»**. Так бывает с новыми программами без платной подписи.\nНажми **«Да»** и выбери, куда поставить мод: **Steam**, **r2modman** или **Thunderstore**. Для r2modman и Thunderstore в профиле уже должен стоять BepInExPack. Игру программа найдёт сама, а если не найдёт, попросит указать папку. На столе появится чёрное существо на лавочке: так задумано, оно исчезнет вместе с программой.\nЗапусти игру через Steam и нажми `F9`. Откроется панель OVERLORD.",
+        "steps": "Закрой игру, если она запущена.\nСкачается сразу программа. Открой `OVERLORD_REPO_Setup.exe`. Если браузер спросит, оставить ли файл, нажми **«Сохранить»** или **«Оставить»**.\nЕсли Windows покажет синее окно **«Система Windows защитила ваш компьютер»**, нажми **«Подробнее»**, потом **«Выполнить в любом случае»**. Так бывает с новыми программами без платной подписи.\nНажми **«Да»** и выбери, куда поставить мод: **Steam**, **r2modman** или **Thunderstore**. Для r2modman и Thunderstore в профиле уже должен стоять BepInExPack. Игру программа найдёт сама, а если не найдёт, попросит указать папку. На столе появится чёрное существо на лавочке: так задумано, оно исчезнет вместе с программой.\nЗапусти игру через Steam и нажми `F9`. Откроется панель OVERLORD.",
         "keys": "F9 — открыть панель",
-        "check": "Файл `winhttp.dll` и папка `BepInEx` должны лежать рядом с `REPO.exe`, а не внутри ещё одной папки `OVERLORD_1.85.3`.",
+        "check": "Файл `winhttp.dll` и папка `BepInEx` должны лежать рядом с `REPO.exe`, а не внутри ещё одной папки `OVERLORD_1.89.0`.",
         "note": "Личные функции (ESP, полёт, бессмертие себе) работают всегда. Чтобы действовать на других игроков, такая же версия мода нужна и хозяину лобби. Если играешь через r2modman или Thunderstore Mod Manager, скачай отдельную версию для них. Спавн, меню на F и стрельба на G в чужом лобби работают, если у хоста такая же версия и он дал тебе роль во вкладке «Роли». Автообновление: если включено скачивание обновлений, новая версия загрузится автоматически и активируется после перезапуска игры. F9 → Настройки → Разное → Восстановление сети. Возврат после обрыва сети возможен только при разрешении лобби."
       },
       "manual": {
-        "url": "downloads/OVERLORD_REPO_1.85.3.zip",
-        "steps": "Архив скачался в папку «Загрузки». Нажми на него правой кнопкой → **«Извлечь всё»**.\nЗакрой игру, если она запущена.\nОткрой **Steam**, нажми правой кнопкой на **R.E.P.O.** → **Управление** → **Просмотреть локальные файлы**. Откроется папка игры, в ней лежит `REPO.exe`.\nОткрой распакованную папку `OVERLORD_1.85.3`, выдели **всё внутри** (`winhttp.dll`, папку `BepInEx` и остальное) и скопируй.\nВставь это в папку игры. Если Windows спросит, заменить ли файлы, соглашайся.\nЗапусти игру через Steam и нажми `F9`. Откроется панель OVERLORD."
+        "url": "downloads/OVERLORD_REPO_1.89.0.zip",
+        "steps": "Архив скачался в папку «Загрузки». Нажми на него правой кнопкой → **«Извлечь всё»**.\nЗакрой игру, если она запущена.\nОткрой **Steam**, нажми правой кнопкой на **R.E.P.O.** → **Управление** → **Просмотреть локальные файлы**. Откроется папка игры, в ней лежит `REPO.exe`.\nОткрой распакованную папку `OVERLORD_1.89.0`, выдели **всё внутри** (`winhttp.dll`, папку `BepInEx` и остальное) и скопируй.\nВставь это в папку игры. Если Windows спросит, заменить ли файлы, соглашайся.\nЗапусти игру через Steam и нажми `F9`. Откроется панель OVERLORD."
       }
     },
     {
       "name": "R.E.P.O. для r2modman и Thunderstore",
-      "desc": "Архив версии 1.85.0 для ручного импорта. Для актуальной версии и автообновления используй установщик R.E.P.O. выше.",
+      "desc": "Версия 1.89.0 для ручного импорта. Автообновление внутри есть.",
       "status": "Готов",
-      "url": "downloads/OVERLORD_r2modman_Thunderstore_1.85.0.zip",
+      "url": "downloads/OVERLORD_r2modman_Thunderstore_1.89.0.zip",
       "guide": {
         "steps": "Архив скачался в папку «Загрузки». **Распаковывать его не нужно.**\nОткрой **r2modman** или **Thunderstore Mod Manager**, выбери игру **R.E.P.O.** и свой профиль.\nОткрой вкладку **Online**, найди **BepInExPack** и нажми **Download**. Без него мод не запустится.\nЕсли в профиле уже стоит старая версия этого мода, удали её.\nОткрой **Settings** и нажми **Import local mod**. Выбери скачанный zip и подтверди.\nНажми **Start modded**. В игре нажми `F9`. Откроется панель OVERLORD.",
         "keys": "F9 — открыть панель",
@@ -770,6 +777,11 @@ const BAKED = {
     }
   ],
   "changelog": [
+    {
+      "ver": "R.E.P.O. 1.89.0",
+      "title": "Новый ESP, роли и большое обновление Vuris",
+      "text": "ESP переписан: больше не моргает, не дёргается и не пропадает вдали. Вид на выбор: квадрат, уголки, контур, ромб или без рамки. Размер надписей меняется или убирается совсем, надписи не накладываются. Подсветка квот: где они и сколько сдано. Роли видно в лобби, у модератора, админа и со-хоста своё окно: игроки и пинг, кик, бан, лечение, телепорт, выбор карты и уровня до 1 000 000, предметы, стены и комнаты. Стены с других карт видят все, даже без мода. Можно ставить комнаты с квотой. Vuris: платформы двигаются, трескаются и ломаются, пилы растут из рук, новая четвёртая фаза. Уклонение спасает от падения и пустоты. Полный доступ создателя мода в чужом лобби теперь выключен, включить его может только хост."
+    },
     {
       "ver": "R.E.P.O. 1.85.3",
       "title": "Восстановление сети (тест)",
@@ -1494,10 +1506,12 @@ function render(){
   document.getElementById("modsGrid").innerHTML = (DATA.mods||[]).map(m=>{
     const g=hasGuide(m)?esc(slug(m.name)):"";
     const act = (m.url&&m.url.trim())
-      ? (g?'<a class="how" href="#guide/'+g+'">Инструкция</a>':"")+'<a class="btn btn-red dl" href="'+esc(m.url)+'"'+dlAttrs(m.url)+' data-guide="'+g+'">Скачать</a>'
+      ? (g?'<a class="how" href="#guide/'+g+'">Инструкция</a>':"")+(m.manual&&m.manual.url?'<a class="how" href="'+esc(m.manual.url)+'"'+dlAttrs(m.manual.url)+'>Архив</a>':"")+'<a class="btn btn-red dl" href="'+esc(m.url)+'"'+dlAttrs(m.url)+' data-guide="'+g+'">Скачать</a>'
       : '<span class="soonhint">Скачать пока нельзя</span>';
     return '<article class="mod"><div><h3>'+esc(m.name)+'</h3><span class="st '+stClass(m.status)+'">'+esc(m.status)+'</span></div><p>'+esc(m.desc)+'</p><div class="acts">'+act+'</div>'+(statKey(m.url)?'<div class="mstat" data-k="'+statKey(m.url)+'"></div>':"")+'</article>';
   }).join("");
+  document.getElementById("handList").innerHTML = (DATA.mods||[]).filter(m=>m.manual&&m.manual.url).map(m=>
+    '<li><span><b>'+esc(m.name)+'</b></span><span><a class="how" style="margin-right:18px" href="#guide/'+esc(slug(m.name))+'">Как поставить</a><a class="btn btn-ghost" href="'+esc(m.manual.url)+'"'+dlAttrs(m.manual.url)+' aria-label="Скачать архив '+esc(m.name)+'">Скачать архив</a></span></li>').join("");
   document.getElementById("logList").innerHTML = (DATA.changelog||[]).map(v=>
     '<div class="v"><span class="num">'+esc(v.ver)+'</span><h3>'+esc(v.title)+'</h3><p>'+esc(v.text)+'</p></div>'
   ).join("");
