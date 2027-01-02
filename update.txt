@@ -1,4 +1,4 @@
-repo|2.08.0|downloads/OVERLORD_REPO_2.08.0.zip|5f3aba01c48508fc7f0fc0f0df5ed5ef7ab9d420bf1a978f41b56796bbf7d7a5|15698475|OVERLORD_2.08.0/BepInEx/plugins/OVERLORD/|OVERLORD_2.08.0/
+repo|2.09.0|downloads/OVERLORD_REPO_2.09.0.zip|e91c74db25f54dbb03a8797bd87e9a0bec15cff963ddf0f855cc44fe36333ecb|15699344|OVERLORD_2.09.0/BepInEx/plugins/OVERLORD/|OVERLORD_2.09.0/
 peak|1.5.0|downloads/PEAK_AdminPanel_1.5.0.zip|f5b0cd005c1c9178883f7b98ed51c81e0bf9eddebc515e2daee5075a0ba62212|9667772|BepInEx/plugins/OverlordPeak/|
 cw|1.0.2|downloads/ContentWarning_AdminPanel_1.0.2.zip|c83752ac09273483a63c8d6316b8ac71248d142bf07e447db6307dc8dda6303d|658470|BepInEx/plugins/OverlordContentWarning/|
 baldi|1.3|downloads/Baldi_AdminPanel_1.3.0.zip|86c24a98cbb0c80e7e964ca73777fced71282ae74c7de076a94caec5bb62dfd9|9652941|BepInEx/plugins/OverlordBaldi/|
@@ -8,12 +8,12 @@ etb|1.7|downloads/EscapeTheBackrooms_Panel.zip|2efaf1c9590160386554188cb060d5db1
 bet|1.5|downloads/BackroomsEscapeTogether_Panel.zip|239e8f16e3bcf619cf6ff095f9e09cdce49fd8d07d2ec177ef0c5898fdb93f92|9103080|-|
 militant|1.7.0|downloads/MilitAnt_AdminPanel_1.7.0.zip|d968bc68aa5a1aaf914c570a06ab7ac472c366d280644bd4d428143f755eac35|10524265|BepInEx/plugins/MilitAntAdminPanel/|
 pukey|2.0|downloads/Pukey_AdminPanel.zip|f46214b3da3af0601352d216d5eabda45312e6c9a4bb035b490688eba058502b|8919196|-|
-setup-all|2701020951|downloads/OVERLORD.exe|32e9c1f232564edc5af289e67f870021b28ea9d8997237abd37e2463af36fb77|36315648|-|
+setup-all|2701021109|downloads/OVERLORD.exe|c0490e69c698281e2b26db9cd7c5c0b1b823c9d27d8d03f1b02b66723c9b2236|36316672|-|
 setup-undertale|2612310045|downloads/OVERLORD_Undertale_Setup.exe|34aa545b99131e157236e682007238275692bf8a442d18366b376a6dddfee200|4593152|-|
 setup-baldi|2612310045|downloads/OVERLORD_Baldi_Setup.exe|e11405e92216414626225421328a08c6bcdfb1bf55471faf476e8c607b498586|9386496|-|
 setup-baldic|2612310045|downloads/OVERLORD_BaldiClassic_Setup.exe|7d1c5b6ccb4ad839591eb2ee9fcfe0e5167af264091afe4a94ceb3cb263526b6|9388032|-|
 setup-cw|2612310045|downloads/OVERLORD_ContentWarning_Setup.exe|b564ed3217dc359e5e7bb9e808d8a8b598bd6ddf111a1a4a4f0d73b0c09dc2a1|1032192|-|
-setup-repo|2701020951|downloads/OVERLORD_REPO_Setup.exe|6bd0a949e23bb57c0971741220b4720635f3a5f706a063e16dc5bca32197d72f|15874048|-|
+setup-repo|2701021109|downloads/OVERLORD_REPO_Setup.exe|cd8c93aeb7713615678b98099817c86b3634008001a28d97dec2f3f8962113bf|15875072|-|
 setup-peak|2612310045|downloads/OVERLORD_PEAK_Setup.exe|0ef9a9f2730188a704b70e83c8d926a2f6018eb3031e360062899d4247467dfe|9402880|-|
 setup-buckshot|2612310045|downloads/OVERLORD_Buckshot_Setup.exe|c965d88fca14ea8ab2409ab80a95fde56809a19da3018072c96ad2b7d4ffc3e1|429056|-|
 setup-etb|2612310045|downloads/OVERLORD_EscapeTheBackrooms_Setup.exe|3eb2fa2ecf845bd484e61d683a0bab8488085ed2126dace4d08a513cf56e53e4|6699008|-|
